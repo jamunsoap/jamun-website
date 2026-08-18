@@ -1,0 +1,165 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { Container } from "./Container";
+
+export const Footer: React.FC = () => {
+  return (
+    <footer className="relative bg-gradient-to-br from-[#330C59] via-[#200940] to-[#230740] text-[#FAF8F5] pt-10 overflow-hidden border-t border-[#E8E1D7]/15 selection:bg-[#702E96] selection:text-white">
+      {/* Subtle Ambient Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[250px] bg-gradient-to-b from-[#3E165B]/20 to-transparent blur-3xl pointer-events-none" />
+
+      <Container size="site" className="relative z-10">
+        {/* 4 BALANCED SECTIONS WITH EXACT EQUAL VISUAL GAP SPACING (JUSTIFY-BETWEEN) */}
+        <div className="flex flex-col sm:flex-row flex-wrap lg:flex-nowrap justify-between items-start gap-10 lg:gap-12 pb-14 w-full">
+          
+          {/* 1. SECTION 1: LOGO & BRAND QUOTE */}
+          <div className="flex flex-col gap-4 max-w-[260px] shrink-0">
+            <Link href="/" className="flex items-center gap-3 group w-fit">
+              <div className="w-10 h-10 rounded-full bg-[#FAF8F5] text-[#160A24] flex items-center justify-center font-serif font-bold text-base shadow-sm transition-transform duration-300 group-hover:scale-105">
+                J
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif font-semibold text-2xl tracking-tight text-[#FAF8F5]">
+                  Jamun Soap
+                </span>
+                <span className="text-[9px] uppercase font-bold tracking-[0.22em] text-[#D8B0BA] -mt-0.5">
+                  Pure Antioxidant Care
+                </span>
+              </div>
+            </Link>
+
+            {/* Quote (max 3 lines) */}
+            <p className="font-serif italic text-sm text-[#FAF8F5]/80 leading-snug line-clamp-3">
+              &ldquo;Pure botanical skincare crafted with traditional wisdom for a mindful daily ritual.&rdquo;
+            </p>
+          </div>
+
+          {/* 2. SECTION 2: MENUS / QUICK NAVIGATION */}
+          <div className="flex flex-col gap-4 min-w-[140px]">
+            <h4 className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#D8B0BA]">
+              Navigation
+            </h4>
+            <ul className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium">
+              <li>
+                <Link href="/" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/product/jadui-jamun-soap" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Shop Soap
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/track-order" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Track Order
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* 3. SECTION 3: LEGAL 4 LINKS */}
+          <div className="flex flex-col gap-4 min-w-[150px]">
+            <h4 className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#D8B0BA]">
+              Legal &amp; Policies
+            </h4>
+            <ul className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium">
+              <li>
+                <Link href="/privacy-policy" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-policy" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
+                  Refund Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* 4. SECTION 4: CONNECT WITH US */}
+          <div className="flex flex-col gap-4 max-w-[280px]">
+            <h4 className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#D8B0BA]">
+              Connect With Us
+            </h4>
+            
+            <div className="flex flex-col gap-3 text-xs text-[#FAF8F5]/85">
+              {/* Email Row */}
+              <a
+                href="mailto:support.jamunsoap@gmail.com"
+                className="flex items-center gap-2.5 hover:text-white group transition-colors"
+              >
+                <span className="w-7 h-7 rounded-full bg-white/10 group-hover:bg-[#FAF8F5] text-white group-hover:text-[#160A24] flex items-center justify-center transition-all shrink-0">
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <span className="font-sans break-all">support.jamunsoap@gmail.com</span>
+              </a>
+
+              {/* Mobile Phone Row */}
+              <a
+                href="tel:+919876543210"
+                className="flex items-center gap-2.5 hover:text-white group transition-colors"
+              >
+                <span className="w-7 h-7 rounded-full bg-white/10 group-hover:bg-[#FAF8F5] text-white group-hover:text-[#160A24] flex items-center justify-center transition-all shrink-0">
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span className="font-sans font-medium">+91 98765 43210</span>
+              </a>
+            </div>
+
+            {/* Separate Social Icons Row: Instagram */}
+            <div className="pt-2 flex items-center gap-3">
+              {/* Instagram Icon Button */}
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Instagram"
+                title="Instagram"
+                className="w-9 h-9 rounded-full bg-white text-[#E1306C] border border-[#FAF8F5]/15 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-xs"
+              >
+                <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. BOTTOM OF FOOTER: COPYRIGHT @ LINE ONLY (EQUAL TOP & BOTTOM GAP) */}
+        <div className="py-7 border-t border-[#FAF8F5]/10 flex items-center justify-center text-xs text-[#FAF8F5]/60 font-sans tracking-wide">
+          <p>© {new Date().getFullYear()} Jamun Soap. All rights reserved.</p>
+        </div>
+      </Container>
+    </footer>
+  );
+};
+
+export default Footer;

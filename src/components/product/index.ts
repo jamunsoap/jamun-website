@@ -1,0 +1,11 @@
+export { default as ProductGallery } from './ProductGallery';
+export { default as ProductInformation } from './ProductInformation';
+export { default as ProductStory } from './ProductStory';
+export { default as DetailedBenefits } from './DetailedBenefits';
+export { default as IngredientStory } from './IngredientStory';
+export { default as HowToUse } from './HowToUse';
+export { default as ProductAccordion } from './ProductAccordion';
+export { default as ReviewsSection } from './ReviewsSection';
+export { default as CustomerQA } from './CustomerQA';
+export { default as FinalCTA } from './FinalCTA';
+export { default as MobileStickyCTA } from './MobileStickyCTA';

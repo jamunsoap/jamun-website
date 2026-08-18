@@ -1,0 +1,716 @@
+@import "tailwindcss";
+
+:root {
+  /* ==========================================================================
+     MODERN APOTHECARY LUXURY BRAND COLOR PALETTE
+     ========================================================================== */
+
+  /* Primary Brand Tokens */
+  --jamun-royal: #230F38;        /* Obsidian Plum: Logo, Titles, Luxury Dark CTAs */
+  --deep-plum: #3E165B;          /* Hover states & deep accents */
+  --jamun-berry: #702E96;        /* Luminous Amethyst highlight */
+  --silk-cream-canvas: #FAF8F5;  /* Warm Alabaster White Editorial Canvas */
+  --pure-pearl-white: #FFFFFF;   /* Pure White surfaces */
+  --jamun-midnight: #1A1124;    /* High-contrast rich charcoal-plum body text */
+
+  /* Supporting & Accent Tokens */
+  --jamun-lilac: #D9CEE2;        /* Cashmere-Lavender fine borders */
+  --nude-mulberry-rose: #D8B0BA; /* Subtle Rose gold/mulberry accents */
+  --soft-lilac-mist: #F4EFF8;    /* Tag surfaces, light interactive fills */
+  --warm-sandalwood: #F5EDE6;    /* Secondary warm neutral surface */
+  --muted-slate-purple: #685875; /* Subtitles, captions, metadata */
+  --cashmere-border: #E8E1D7;    /* Ultra-fine warm divider border */
+  --botanical-leaf-green: #2E6B18;/* Botanical seal & organic badge */
+
+  /* ==========================================================================
+     SEMANTIC SYSTEM MAPPINGS
+     ========================================================================== */
+  --background: var(--silk-cream-canvas);
+  --foreground: var(--jamun-midnight);
+  --card: #FFFFFF;
+  --card-foreground: var(--jamun-midnight);
+  --primary: var(--jamun-royal);
+  --primary-hover: var(--deep-plum);
+  --primary-foreground: var(--pure-pearl-white);
+  --secondary: var(--warm-sandalwood);
+  --secondary-foreground: var(--jamun-royal);
+  --muted: var(--soft-lilac-mist);
+  --muted-foreground: var(--muted-slate-purple);
+  --accent: var(--nude-mulberry-rose);
+  --border: var(--cashmere-border);
+  --input: #FFFFFF;
+
+  /* ==========================================================================
+     BORDER RADIUS TOKENS (Sleek & Architectural)
+     ========================================================================== */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.75rem;
+  --radius-card: 20px;
+  --radius-image-lifestyle: 28px;
+  --radius-image-small: 14px;
+  --radius-full: 9999px;
+
+  /* ==========================================================================
+     SHADOW TOKENS (Soft, Diffuse, Atmospheric)
+     ========================================================================== */
+  --shadow-jamun-subtle: 0 10px 35px rgba(35, 15, 56, 0.04);
+  --shadow-jamun-hover: 0 20px 45px rgba(35, 15, 56, 0.09);
+  --shadow-jamun-glow: 0 0 35px rgba(112, 46, 150, 0.10);
+  --shadow-jamun-card: 0 4px 24px rgba(35, 15, 56, 0.04);
+
+  /* ==========================================================================
+     RESPONSIVE CONTAINER & TOUCH TARGET TOKENS
+     ========================================================================== */
+  --container-padding-mobile: 20px;
+  --container-padding-tablet: 28px;
+  --container-padding-desktop: 36px;
+  --max-width-site: 1320px;
+  --touch-target-min: 44px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-top: env(safe-area-inset-top, 0px);
+}
+
+@theme inline {
+  /* Colors exposed to Tailwind utility classes */
+  --color-jamun-royal: var(--jamun-royal);
+  --color-deep-plum: var(--deep-plum);
+  --color-jamun-berry: var(--jamun-berry);
+  --color-silk-cream: var(--silk-cream-canvas);
+  --color-pearl-white: var(--pure-pearl-white);
+  --color-jamun-midnight: var(--jamun-midnight);
+  --color-jamun-lilac: var(--jamun-lilac);
+  --color-mulberry-rose: var(--nude-mulberry-rose);
+  --color-lilac-mist: var(--soft-lilac-mist);
+  --color-warm-sandalwood: var(--warm-sandalwood);
+  --color-slate-purple: var(--muted-slate-purple);
+  --color-cashmere: var(--cashmere-border);
+  --color-leaf-green: var(--botanical-leaf-green);
+
+  /* Font Families */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+
+  /* Standard Breakpoint Token Variables */
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* ==========================================================================
+   BASE STYLES & SELECTION
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   GLOBAL TYPOGRAPHY RULES
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.65;
+}
+
+button, .btn {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Heading Tags Default Responsive Sizes */
+h1, .text-h1 {
+  font-size: 36px;
+}
+@media (min-width: 1024px) {
+  h1, .text-h1 {
+    font-size: 48px;
+  }
+}
+
+h2, .text-h2 {
+  font-size: 32px;
+}
+@media (min-width: 1024px) {
+  h2, .text-h2 {
+    font-size: 42px;
+  }
+}
+
+h3, .text-h3 {
+  font-size: 22px;
+}
+@media (min-width: 1024px) {
+  h3, .text-h3 {
+    font-size: 24px;
+  }
+}
+
+.text-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-size: 28px;
+}
+@media (min-width: 640px) {
+  .text-display {
+    font-size: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .text-display {
+    font-size: 64px;
+  }
+}
+
+/* Body Large Text Class */
+.text-body-large {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  font-size: 19px;
+}
+@media (min-width: 1024px) {
+  .text-body-large {
+    font-size: 21px;
+  }
+}
+
+/* Standard Body Text Class */
+.text-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+/* Small Caption Text Class */
+.text-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* Navigation Text Class */
+.text-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Button Text Class */
+.text-button {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Paragraph Max Width Constraints for Readability */
+.max-w-paragraph {
+  max-width: 600px;
+}
+
+
+::selection {
+  background-color: var(--jamun-lilac);
+  color: var(--jamun-midnight);
+}
+
+/* Custom Scrollbar Tokens */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--soft-lilac-mist);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--jamun-lilac);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jamun-berry);
+}
+
+/* ==========================================================================
+   SIGNATURE BRAND GRADIENTS & UTILITIES
+   ========================================================================== */
+
+/* 1. Brand Text Gradient */
+.gradient-jamun-text {
+  background: linear-gradient(135deg, #391959 0%, #562574 50%, #67308C 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 2. Primary Button / CTA Gradient */
+.gradient-jamun-bg {
+  background: linear-gradient(135deg, #391959 0%, #562574 50%, #67308C 100%);
+}
+
+.gradient-jamun-bg-hover {
+  background: linear-gradient(135deg, #562574 0%, #391959 100%);
+}
+
+/* 3. Warm Canvas Radial Background */
+.gradient-cream-canvas {
+  background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F7EADE 65%, #F2DDD0 100%);
+}
+
+/* 4. Dark Footer Background Gradient */
+.gradient-footer-bg {
+  background: linear-gradient(135deg, #1F0F2E 0%, #391959 100%);
+}
+
+/* 5. Soft Badge & Gold Accent Gradients */
+.gradient-badge-soft {
+  background: linear-gradient(135deg, #F3EBF5 0%, #DFB2B8 100%);
+}
+
+.gradient-gold-accent {
+  background: linear-gradient(135deg, #391959 0%, #67308C 60%, #E6C280 100%);
+}
+
+/* ==========================================================================
+   GLASSMORPHISM DESIGN TOKENS
+   ========================================================================== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(208, 177, 212, 0.45);
+}
+
+.glass-card-dark {
+  background: rgba(31, 15, 46, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(208, 177, 212, 0.25);
+}
+
+.glass-pill {
+  background: rgba(243, 235, 245, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(208, 177, 212, 0.4);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(208, 177, 212, 0.3);
+}
+
+.glass-mobile-drawer {
+  background: rgba(31, 15, 46, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(208, 177, 212, 0.25);
+}
+
+.glass-bottom-sheet {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(208, 177, 212, 0.4);
+}
+
+/* ==========================================================================
+   COMPONENT ARCHITECTURE UTILITY TOKENS
+   ========================================================================== */
+
+/* Primary Button Token */
+.btn-jamun-primary {
+  background: linear-gradient(135deg, #391959 0%, #562574 50%, #67308C 100%);
+  color: var(--pure-pearl-white);
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-jamun-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch-target-min);
+}
+
+.btn-jamun-primary:hover {
+  background: linear-gradient(135deg, #562574 0%, #391959 100%);
+  box-shadow: var(--shadow-jamun-hover);
+}
+
+.btn-jamun-primary:active {
+  box-shadow: var(--shadow-jamun-subtle);
+}
+
+/* Secondary Button Token */
+.btn-jamun-secondary {
+  background: var(--pure-pearl-white);
+  color: var(--jamun-royal);
+  border: 1.5px solid var(--jamun-royal);
+  font-weight: 600;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-full);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch-target-min);
+}
+
+.btn-jamun-secondary:hover {
+  background: var(--soft-lilac-mist);
+  border-color: var(--deep-plum);
+  color: var(--deep-plum);
+}
+
+/* Badge Tokens */
+.badge-jamun {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  background: var(--soft-lilac-mist);
+  color: var(--jamun-royal);
+  border: 1px solid var(--jamun-lilac);
+}
+
+.badge-jamun-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  background: linear-gradient(135deg, #FFF9E6 0%, #F2DDD0 100%);
+  color: var(--jamun-royal);
+  border: 1px solid rgba(230, 194, 128, 0.6);
+}
+
+/* Card Container Token */
+.card-jamun {
+  background: var(--card);
+  border: 1px solid var(--jamun-lilac);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-jamun-card);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-jamun:hover {
+  box-shadow: var(--shadow-jamun-hover);
+  border-color: var(--jamun-berry);
+}
+
+/* Input Token */
+.input-jamun {
+  background: var(--soft-lilac-mist);
+  border: 1.5px solid var(--jamun-lilac);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  color: var(--jamun-midnight);
+  transition: all 0.2s ease;
+  width: 100%;
+  min-height: var(--touch-target-min);
+}
+
+.input-jamun:focus {
+  outline: none;
+  border-color: var(--jamun-royal);
+  background: var(--pure-pearl-white);
+  box-shadow: 0 0 0 3px rgba(57, 25, 89, 0.15);
+}
+
+/* ==========================================================================
+   RESPONSIVE CONTAINER & TOUCH UTILITIES
+   ========================================================================== */
+.container-jamun {
+  width: 100%;
+  max-width: var(--max-width-site);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding-mobile);
+  padding-right: var(--container-padding-mobile);
+}
+
+@media (min-width: 640px) {
+  .container-jamun {
+    padding-left: var(--container-padding-tablet);
+    padding-right: var(--container-padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-jamun {
+    padding-left: var(--container-padding-desktop);
+    padding-right: var(--container-padding-desktop);
+  }
+}
+
+/* Sticky Mobile CTA Bar Token */
+.mobile-sticky-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 0.875rem 1rem calc(0.875rem + var(--safe-area-bottom));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--jamun-lilac);
+}
+
+/* Touch Target Helper Class */
+.touch-target {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Smooth Interactive Micro-animations */
+.hover-lift {
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  box-shadow: var(--shadow-jamun-hover);
+}
+
+.shadow-jamun-subtle {
+  box-shadow: var(--shadow-jamun-subtle);
+}
+
+.shadow-jamun-hover {
+  box-shadow: var(--shadow-jamun-hover);
+}
+
+.shadow-jamun-glow {
+  box-shadow: var(--shadow-jamun-glow);
+}
+
+/* ==========================================================================
+   IMAGE STRATEGY & PERFORMANCE LOADING UTILITIES
+   ========================================================================== */
+
+/* Shimmer Loading Skeleton Animation */
+@keyframes imageShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.image-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--soft-lilac-mist) 25%,
+    var(--warm-sandalwood) 50%,
+    var(--soft-lilac-mist) 75%
+  );
+  background-size: 200% 100%;
+  animation: imageShimmer 1.8s infinite ease-in-out;
+}
+
+/* Progressive Image Fade-In Transition */
+.image-loading {
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-loaded {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* ==========================================================================
+   NAVBAR RESPONSIVE UTILITIES (STRICT MOBILE vs DESKTOP VISIBILITY)
+   ========================================================================== */
+.nav-desktop-menu {
+  display: none;
+}
+
+.nav-mobile-toggle {
+  display: flex !important;
+}
+
+@media (min-width: 768px) {
+  .nav-desktop-menu {
+    display: flex !important;
+  }
+  .nav-mobile-toggle {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   IMAGE LAYOUT RULES (object-fit: cover, no stretch, custom radius)
+   ========================================================================== */
+.img-cover {
+  object-fit: cover;
+}
+
+/* Product & Lifestyle Images: 32px radius */
+.img-product,
+.img-lifestyle {
+  object-fit: cover;
+  border-radius: var(--radius-image-lifestyle);
+}
+
+/* Small Images: 16px radius */
+.img-small {
+  object-fit: cover;
+  border-radius: var(--radius-image-small);
+}
+
+/* ==========================================================================
+   VERTICAL RHYTHM SYSTEM UTILITIES
+   ========================================================================== */
+/* Heading -> 16px -> Description */
+.space-h-d {
+  margin-bottom: 16px;
+}
+
+/* Description -> 32px -> Content */
+.space-d-c {
+  margin-bottom: 32px;
+}
+
+/* ==========================================================================
+   SCROLL-REVEAL ANIMATION SYSTEM
+   ========================================================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Base hidden state for scroll-reveal elements */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delay variants */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ==========================================================================
+   MARQUEE ANIMATION (TrustBadges mobile)
+   ========================================================================== */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   PRICE TRANSITION ANIMATION (ProductInformation pack switch)
+   ========================================================================== */
+@keyframes priceFlash {
+  0%   { opacity: 0.3; transform: scale(0.95); }
+  60%  { opacity: 1;   transform: scale(1.04); }
+  100% { opacity: 1;   transform: scale(1); }
+}
+
+.price-animate {
+  animation: priceFlash 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ==========================================================================
+   PAGE TRANSITION ANIMATION (Smooth navigation)
+   ========================================================================== */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-transition {
+  animation: pageFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
