@@ -18,7 +18,7 @@ const WhatsAppIcon = () => (
 
 export const ContactOptions: React.FC = () => {
   return (
-    <div className="w-full">
+    <div className="w-full max-w-4xl mx-auto">
       <Grid cols={2} gap="medium">
         <ContactCard
           icon={<MailIcon />}
@@ -33,7 +33,7 @@ export const ContactOptions: React.FC = () => {
           icon={<WhatsAppIcon />}
           heading="WhatsApp Support"
           value="Chat With Our Team"
-          href="https://wa.me/919876543210?text=Hello%20Jamun%20Soap%2C%20I%20have%20a%20query%20about%20my%20skincare%20order."
+          href="https://wa.me/918849764720?text=Hello%20Jamun%20Soap%2C%20I%20have%20a%20query%20about%20my%20skincare%20order."
           description="Quick assistance for shipping status, order changes, and queries."
           responseBadge="⚡ Quick reply"
           ariaLabel="Chat with Jamun Soap Support on WhatsApp"

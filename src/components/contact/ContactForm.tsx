@@ -152,7 +152,7 @@ function SuccessState({ onReset }: { onReset: () => void }) {
 
 function HelpSidebar() {
   return (
-    <div className="flex flex-col h-full justify-between space-y-8">
+    <div className="flex flex-col h-full justify-start gap-6 text-left">
       {/* Sidebar Header */}
       <div>
         <span className="text-[11px] font-bold uppercase tracking-widest text-[#5F5266]">
@@ -188,24 +188,6 @@ function HelpSidebar() {
         ))}
       </div>
 
-      {/* Response Time Tag */}
-      <div>
-        <div className="flex items-center gap-2.5 bg-[var(--card)] border border-[#D0B1D4]/40 rounded-[16px] px-4 py-3.5">
-          <svg
-            className="w-4.5 h-4.5 text-[#391959] shrink-0"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={1.8}
-          >
-            <circle cx="12" cy="12" r="10" />
-            <polyline points="12 6 12 12 16 14" />
-          </svg>
-          <p className="text-[12px] text-[#391959] font-medium leading-none">
-            Response average: <span className="font-bold text-[#67308C]">Within 24 Hours</span>
-          </p>
-        </div>
-      </div>
     </div>
   );
 }
@@ -260,7 +242,7 @@ export const ContactForm: React.FC = () => {
       
       {/* ── LEFT: Form Card (Symmetrical Leaf Card shape) ────────────────── */}
       <div className="w-full lg:w-[62%] order-last lg:order-first">
-        <div className="bg-[var(--card)] border border-[#D0B1D4]/45 rounded-[32px_12px_32px_12px] p-6 sm:p-9 shadow-[0_12px_36px_rgba(57,25,89,0.04)] relative overflow-hidden h-full flex flex-col justify-center">
+        <div className="bg-[var(--card)] border border-[#D0B1D4]/45 rounded-[32px_12px_32px_12px] px-5 py-4 sm:px-7 sm:py-6 shadow-[0_12px_36px_rgba(57,25,89,0.04)] relative overflow-hidden h-full flex flex-col justify-start">
           
           {/* Subtle concentric circles watermark */}
           <div className="absolute inset-0 bg-radial-[circle_at_bottom_left] from-[#F3EBF5]/15 to-transparent pointer-events-none" />
@@ -271,7 +253,7 @@ export const ContactForm: React.FC = () => {
           ) : (
             <>
               {/* Form Heading */}
-              <div className="mb-8 pb-5 border-b border-[#D0B1D4]/30">
+              <div className="mb-6 pb-5 border-b border-[#D0B1D4]/30">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-[#5F5266]">
                   CONTACT FORM
                 </span>
@@ -379,6 +361,13 @@ export const ContactForm: React.FC = () => {
               </form>
             </>
           )}
+        </div>
+      </div>
+
+      {/* ── RIGHT: Help Sidebar ── */}
+      <div className="w-full lg:w-[38%]">
+        <div className="bg-[var(--card)] border border-[#D0B1D4]/45 rounded-[12px_32px_12px_32px] px-5 py-4 sm:px-7 sm:py-6 shadow-[0_12px_36px_rgba(57,25,89,0.04)] h-full flex flex-col justify-start">
+          <HelpSidebar />
         </div>
       </div>
     </div>

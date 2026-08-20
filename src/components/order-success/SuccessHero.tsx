@@ -15,7 +15,7 @@ export default function SuccessHero({ orderId }: SuccessHeroProps) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <h1 className="text-display text-[var(--jamun-royal)] font-serif font-extrabold">
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-normal leading-[1.15] tracking-[-0.02em] text-[var(--jamun-royal)]">
           Your Order Is Confirmed!
         </h1>
         <p className="text-body-large text-[var(--jamun-midnight)] font-medium max-w-lg leading-relaxed">

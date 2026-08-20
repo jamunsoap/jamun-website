@@ -8,15 +8,15 @@ import { IMAGE_ASSETS } from "@/lib/images";
 export const BrandIntroduction: React.FC = () => {
   return (
     <Section type="normal" className="bg-[#FAF8F5]">
-      <Grid cols={2} gap="section" className="items-center max-w-6xl mx-auto">
+      <Grid cols={2} gap="large" className="items-center max-w-6xl mx-auto">
         {/* Left Side: Editorial Lifestyle Media */}
-        <div className="relative w-full rounded-[28px] overflow-hidden shadow-[0_16px_40px_rgba(35,15,56,0.06)] border border-[#E8E1D7] h-[320px] sm:h-[400px] lg:h-[480px] bg-[#F5EDE6] group">
+        <div className="relative w-full rounded-[28px] overflow-hidden shadow-[0_16px_40px_rgba(35,15,56,0.06)] border border-[#E8E1D7] aspect-[1402/1122] group">
           <OptimizedImage
             src={IMAGE_ASSETS.aboutStory.src}
             alt={IMAGE_ASSETS.aboutStory.alt}
             fill
             preset="gallery"
-            className="object-cover w-full h-full transition-transform duration-1000 ease-out group-hover:scale-105"
+            className="object-cover w-full h-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#160A24]/40 via-transparent to-transparent pointer-events-none" />
           
@@ -32,7 +32,7 @@ export const BrandIntroduction: React.FC = () => {
         {/* Right Side: Editorial Narrative Story */}
         <div className="flex flex-col justify-center text-left space-y-6 lg:pl-6">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--jamun-royal)] mb-2 block">
+            <span className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.25em] text-[var(--jamun-royal)] mb-2 block">
               The Philosophy
             </span>
 
@@ -57,7 +57,7 @@ export const BrandIntroduction: React.FC = () => {
           <div className="pt-2 flex justify-center w-full">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-[var(--jamun-royal)] text-[#FAF8F5] text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:bg-[var(--deep-plum)] hover:shadow-md hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-[var(--jamun-royal)] text-[#FAF8F5] text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:bg-gradient-to-r hover:from-[var(--jamun-berry)] hover:to-[var(--jamun-royal)] hover:shadow-[0_8px_25px_rgba(107,32,93,0.35)] hover:-translate-y-0.5"
             >
               <span>Explore Our Story</span>
               <span>→</span>

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { reviewService, ReviewResponse } from "@/services/reviewService";
+import React, { useState } from "react";
+import { jaduiJamunSoap } from "@/data/product";
+import { SectionHeader } from "@/components/layout";
 
 export default function ReviewsSection() {
-  const [reviews, setReviews] = useState<ReviewResponse[]>([]);
+  const [reviews] = useState(jaduiJamunSoap.reviews);
   const [showForm, setShowForm] = useState(false);
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
@@ -12,55 +13,22 @@ export default function ReviewsSection() {
   const [email, setEmail] = useState("");
   const [comment, setComment] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMsg, setErrorMsg] = useState("");
 
-  // Load reviews from Backend on mount (Product ID is 1 for Jadui Jamun soap)
-  const fetchReviews = async () => {
-    setIsLoading(true);
-    const res = await reviewService.getReviewsForProduct(1);
-    if (res.success) {
-      setReviews(res.reviews);
-    } else {
-      setErrorMsg(res.message || "Failed to load reviews");
-    }
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    fetchReviews();
-  }, []);
-
-  // Submit review form
+  // Submit review form (Mock)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !comment.trim()) return;
 
-    setErrorMsg("");
-    const res = await reviewService.submitReview({
-      product_id: 1,
-      user_name: name,
-      rating,
-      comment,
-    });
+    // Reset Form
+    setName("");
+    setEmail("");
+    setComment("");
+    setRating(5);
+    setSubmitSuccess(true);
+    setShowForm(false);
 
-    if (res.success) {
-      // Reset Form
-      setName("");
-      setEmail("");
-      setComment("");
-      setRating(5);
-      setSubmitSuccess(true);
-      setShowForm(false);
-
-      // Refresh list
-      fetchReviews();
-
-      // Hide success message after 6 seconds
-      setTimeout(() => setSubmitSuccess(false), 6000);
-    } else {
-      setErrorMsg(res.message);
-    }
+    // Hide success message after 6 seconds
+    setTimeout(() => setSubmitSuccess(false), 6000);
   };
 
   // Dynamic average rating
@@ -71,22 +39,44 @@ export default function ReviewsSection() {
   return (
     <div id="reviews" className="max-w-6xl mx-auto px-4">
       {/* Reviews Header */}
-      <div className="text-center mb-12">
-        <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--jamun-royal)] mb-2 block">
-          COMMUNITY REFLECTIONS
-        </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-[40px] text-[var(--jamun-royal)] mb-3 font-serif font-normal tracking-[-0.02em]">
-          Verified Ritual Experiences
-        </h2>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-5 mt-4">
-          <div className="flex items-center gap-2">
-            <span className="text-amber-500 text-xl tracking-tight">
-              {"★".repeat(Math.round(parseFloat(averageRating)))}{"☆".repeat(5 - Math.round(parseFloat(averageRating)))}
-            </span>
-            <span className="text-[var(--jamun-royal)] font-bold text-lg ml-1 font-serif">{averageRating}</span>
-            <span className="text-[var(--muted-slate-purple)] text-xs font-sans">
-              / 5.0 (Based on {reviews.length} verified reviews)
-            </span>
+      <div className="mb-12">
+        <SectionHeader
+          tag="COMMUNITY REFLECTIONS"
+          title="Loved by Mindful Bathers Across India"
+          subtitle="Real reflections from verified customers who transformed their daily cleansing into a restorative ritual."
+          align="left"
+          reveal={false}
+        />
+        
+        <div className="flex flex-col items-center mx-auto mt-4 max-w-4xl w-full">
+          <div className="bg-white border border-[#E8E1D7] rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between w-full shadow-sm gap-6">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-center sm:text-left">
+              {/* Huge 4.9 */}
+              <div className="flex items-baseline">
+                <span className="text-[64px] font-serif font-semibold text-[var(--jamun-royal)] tracking-tighter leading-none">{averageRating}</span>
+                <span className="text-2xl text-[var(--muted-slate-purple)] font-sans ml-2">/ 5.0</span>
+              </div>
+
+              {/* Stars and Reviews count */}
+              <div className="flex flex-col items-center sm:items-start gap-2 mt-1 sm:mt-2">
+                <div className="text-amber-500 text-3xl tracking-[0.15em] leading-none">
+                  {"★".repeat(Math.round(parseFloat(averageRating)))}{"☆".repeat(5 - Math.round(parseFloat(averageRating)))}
+                </div>
+                <p className="text-base text-[var(--muted-slate-purple)] font-medium font-sans mt-1">
+                  Based on 1,200+ verified customer reviews
+                </p>
+              </div>
+            </div>
+            
+            {/* Tags */}
+            <div className="flex items-center justify-center gap-3 mt-4 sm:mt-0 shrink-0 w-full sm:w-auto">
+              <span className="px-4 py-2 rounded-full border border-[#E8E1D7] bg-[#FAF8F5] text-xs font-bold text-[var(--jamun-midnight)] tracking-wide shadow-2xs">
+                Google 4.9★
+              </span>
+              <span className="px-4 py-2 rounded-full bg-[#E8F5E9] text-green-700 border border-green-200 text-xs font-bold tracking-wide shadow-2xs">
+                100% Authentic
+              </span>
+            </div>
           </div>
 
           <button
@@ -94,19 +84,13 @@ export default function ReviewsSection() {
               setShowForm(!showForm);
               setSubmitSuccess(false);
             }}
-            className="h-10 px-6 rounded-full bg-[var(--jamun-royal)] hover:bg-[var(--deep-plum)] text-white text-xs uppercase tracking-[0.14em] font-semibold transition-all shadow-xs cursor-pointer"
+            className="mt-6 h-12 px-8 rounded-full bg-[var(--jamun-royal)] hover:bg-[var(--deep-plum)] text-white text-xs uppercase tracking-[0.16em] font-semibold transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
           >
-            ✍️ Write A Review
+            <span>✍️ Write A Review</span>
           </button>
         </div>
       </div>
 
-      {/* Error Message Display */}
-      {errorMsg && (
-        <div className="mb-6 p-4 bg-rose-50 border border-rose-300 rounded-xl text-center text-sm font-medium text-rose-800 animate-in fade-in duration-300">
-          ⚠️ {errorMsg}
-        </div>
-      )}
 
       {/* Review Submission Success Notification */}
       {submitSuccess && (
@@ -201,43 +185,34 @@ export default function ReviewsSection() {
       )}
 
       {/* Review Grid Display */}
-      {isLoading ? (
-        <div className="text-center py-10">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--jamun-royal)]"></div>
-          <p className="mt-2 text-sm text-[var(--muted-slate-purple)]">Loading reviews...</p>
-        </div>
-      ) : reviews.length === 0 ? (
-        <p className="text-center text-sm text-[var(--muted-slate-purple)] font-medium py-10 bg-white border border-[var(--jamun-lilac)]/30 rounded-2xl shadow-xs">
-          No reviews yet. Be the first to leave your feedback!
-        </p>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          {reviews.map((review) => (
-            <div key={review.id} className="card-jamun flex flex-col gap-4">
-              <div className="flex justify-between items-start">
-                {/* Star Row */}
-                <div className="text-amber-500 tracking-widest text-sm">
-                  {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
-                </div>
-                <span className="text-[10px] font-bold bg-[#E8F5E9] text-green-700 border border-green-200 px-2 py-0.5 rounded-full select-none">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+        {reviews.map((review) => (
+          <div key={review.id} className="card-jamun flex flex-col gap-4">
+            <div className="flex justify-between items-start">
+              {/* Star Row */}
+              <div className="text-amber-500 tracking-widest text-xl">
+                {"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}
+              </div>
+              {review.verifiedBuyer && (
+                <span className="text-[13px] font-bold bg-[#E8F5E9] text-green-700 border border-green-200 px-3 py-1 rounded-full ">
                   Verified Buyer ✅
                 </span>
-              </div>
-
-              {/* Review Text: Standardized to font-serif italic */}
-              <p className="text-[var(--jamun-midnight)] text-sm italic font-serif leading-relaxed font-medium">
-                &ldquo;{review.comment}&rdquo;
-              </p>
-
-              {/* Author & Date info */}
-              <div className="mt-auto pt-3 border-t border-[#E8E1D7] flex items-center justify-between text-xs font-semibold text-[var(--muted-slate-purple)] font-sans">
-                <span className="text-[var(--jamun-royal)]">— {review.user_name}</span>
-                <span>{review.created_at}</span>
-              </div>
+              )}
             </div>
-          ))}
-        </div>
-      )}
+
+            {/* Review Text: Standardized to font-serif italic */}
+            <p className="text-[var(--jamun-midnight)] text-sm italic font-serif leading-relaxed font-medium line-clamp-4">
+              &ldquo;{review.comment}&rdquo;
+            </p>
+
+            {/* Author & Date info */}
+            <div className="mt-auto pt-4 border-t border-[#E8E1D7] flex items-center justify-between font-sans">
+              <span className="text-[var(--jamun-royal)] text-base font-bold">— {review.author}</span>
+              <span className="text-xs font-semibold text-[var(--muted-slate-purple)]">{review.date}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

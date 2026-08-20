@@ -12,19 +12,19 @@ export default function IngredientStory() {
 
   return (
     <div className="flex flex-col gap-10 items-center text-center max-w-5xl mx-auto">
-      <h2 className="text-display text-[var(--jamun-royal)]">Nature Powered Formula</h2>
+      <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-[var(--jamun-royal)] font-serif font-normal leading-[1.15] tracking-[-0.02em]">Nature Powered Formula</h2>
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
         {ingredients.map((item, i) => (
           <div key={i} className="flex flex-col items-center gap-4 group">
-            <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center shadow-jamun-subtle group-hover:shadow-jamun-hover transition-all duration-300 border border-[var(--jamun-lilac)]/50 relative">
+            <div className="w-36 h-36 md:w-48 md:h-48 rounded-full overflow-hidden flex items-center justify-center shadow-jamun-subtle group-hover:shadow-jamun-hover transition-all duration-300 border border-[var(--jamun-lilac)]/50 relative bg-white">
               <OptimizedImage
                 src={item.image.src}
                 alt={item.image.alt}
                 fill
                 preset="card"
                 blurDataURL={item.image.blurDataURL}
-                className="object-cover animate-fade-in"
+                className="object-contain p-0 animate-fade-in"
               />
             </div>
             <div>

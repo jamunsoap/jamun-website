@@ -162,14 +162,19 @@ export const CartDrawer: React.FC = () => {
                     key={item.id}
                     className="flex gap-4 p-4 border border-[#D0B1D4]/45 rounded-[24px_8px_24px_8px] bg-[var(--card)] shadow-xs hover:border-[#67308C] transition-all duration-300 relative group/item"
                   >
-                    {/* Render Product Image from IMAGE_ASSETS (90px x 90px) */}
-                    <div className="w-[90px] h-[90px] bg-[#F2DDD0] rounded-[16px] overflow-hidden relative shrink-0 shadow-2xs border border-[#D0B1D4]/25">
+                    {/* Render Product Image dynamically (90px width, aspect ratio 1.25 to fit product images exactly) */}
+                    <div className="w-[90px] aspect-[1402/1122] rounded-[16px] overflow-hidden relative shrink-0 shadow-2xs border border-[#D0B1D4]/25">
                       <OptimizedImage
-                        src={IMAGE_ASSETS.productSingleBar.src}
+                        src={
+                          item.selectedPack.quantity === 3
+                            ? IMAGE_ASSETS.productTrioPack.src
+                            : item.selectedPack.quantity >= 5
+                            ? IMAGE_ASSETS.productGiftBox.src
+                            : IMAGE_ASSETS.productSingleBar.src
+                        }
                         alt={item.product.title}
                         fill
                         preset="thumbnail"
-                        blurDataURL={IMAGE_ASSETS.productSingleBar.blurDataURL}
                         className="object-cover"
                       />
                     </div>

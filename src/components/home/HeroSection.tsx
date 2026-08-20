@@ -13,8 +13,8 @@ import { HeroVisual } from "./HeroVisual";
  */
 export const HeroSection: React.FC = () => {
   return (
-    <Section type="hero" className="relative !pt-10 sm:!pt-12 md:!pt-14 lg:!pt-16">
-      <Grid cols={2} gap="section" className="items-center">
+    <Section type="hero" className="relative min-h-[100svh] flex items-center">
+      <Grid cols={2} gap="large" className="items-center w-full">
         <HeroContent />
         <HeroVisual />
       </Grid>

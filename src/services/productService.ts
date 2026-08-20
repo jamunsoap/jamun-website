@@ -14,11 +14,11 @@ export const MOCK_JAMUN_PRODUCT: Product = {
   badgeText: "Save 25%",
   inStock: true,
   images: [
-    "/product-main.webp",
-    "/product-texture.webp",
-    "/ingredients.webp",
-    "/lifestyle.webp",
-    "/benefits.webp",
+    "/images/front-box-all.png",
+    "/images/box-with-soap.png",
+    "/images/only-soap.png",
+    "/images/open-box-soap.png",
+    "/images/why-jadui-jamun.png",
   ],
   packOptions: [
     {

@@ -299,7 +299,7 @@ export default function OrderSuccessPage() {
         />
         
         {/* Premium Brand Touch */}
-        <div className="text-center mt-6 select-none">
+        <div className="text-center mt-6 ">
           <p className="font-serif italic text-xs text-[var(--muted-slate-purple)] font-medium">
             &ldquo;Thank you for being a part of the Jadui Jamun family.&rdquo;
           </p>

@@ -11,7 +11,7 @@ export const HeroActions: React.FC = () => {
         href="/product/jadui-jamun-soap"
         className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[var(--jamun-royal)] text-[#FAF8F5] text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:bg-[var(--deep-plum)] hover:shadow-[0_8px_25px_rgba(35,15,56,0.18)] hover:-translate-y-0.5 cursor-pointer"
       >
-        <span>Shop The Ritual</span>
+        <span>Shop Now</span>
         <span>→</span>
       </Link>
 

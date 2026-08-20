@@ -8,13 +8,13 @@ export const HeroBenefits: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 my-6 select-none">
+    <div className="flex flex-col gap-y-3.5 my-6  text-left w-fit">
       {benefits.map((benefit, index) => (
         <div
           key={index}
-          className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-medium text-[var(--muted-slate-purple)]"
+          className="flex items-center gap-2.5 text-xs uppercase tracking-[0.14em] font-semibold text-[var(--muted-slate-purple)] font-sans"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--jamun-berry)]" />
+          <span className="w-2 h-2 rounded-full bg-[var(--jamun-berry)] shrink-0" />
           <span>{benefit}</span>
         </div>
       ))}

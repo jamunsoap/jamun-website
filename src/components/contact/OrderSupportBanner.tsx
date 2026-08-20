@@ -14,7 +14,7 @@ export const OrderSupportBanner: React.FC = () => {
   return (
     <div className="w-full rounded-[32px_12px_32px_12px] bg-gradient-to-br from-[#F2DDD0] via-[#F2DDD0] to-[#E9C7B6] border border-[#e5cebf] p-7 sm:p-9 lg:p-11 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left shadow-[0_12px_30px_rgba(242,221,208,0.15)]">
       {/* Icon */}
-      <span className="text-4xl shrink-0 p-3 bg-white/60 rounded-2xl inline-block select-none shadow-xs">
+      <span className="text-4xl shrink-0 p-3 bg-white/60 rounded-2xl inline-block  shadow-xs">
         📦
       </span>
 

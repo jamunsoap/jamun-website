@@ -46,6 +46,19 @@ export default function TermsPage() {
         />
       </PolicySection>
 
+      {/* Razorpay BMC Section */}
+      <PolicySection title="Business Model & Services Provided">
+        <p>
+          <strong>Business Model & Services:</strong> Jamun Soap operates as a direct-to-consumer (D2C) e-commerce retail platform. We manufacture and sell physical herbal bath and body care products (specifically Jamun-based soaps) directly to retail customers through this website.
+        </p>
+        <p className="mt-4">
+          <strong>Products and Pricing:</strong> All current products, variants, and their respective dynamic pricing (including any ongoing discounts or offers) are transparently displayed on our main Product and Shop pages. All prices are in Indian Rupees (INR) and are inclusive of GST. Final pricing, including any shipping fees, is displayed at checkout.
+        </p>
+        <p className="mt-4">
+          <strong>Payment Gateway Use Case:</strong> We utilize third-party payment gateways (including Razorpay) strictly for the purpose of securely collecting and processing online payments for the physical goods purchased by our customers on this website.
+        </p>
+      </PolicySection>
+
       {/* Section 3 */}
       <PolicySection title="Orders & Payments">
         <PolicyList

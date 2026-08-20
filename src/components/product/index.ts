@@ -9,3 +9,4 @@ export { default as ReviewsSection } from './ReviewsSection';
 export { default as CustomerQA } from './CustomerQA';
 export { default as FinalCTA } from './FinalCTA';
 export { default as MobileStickyCTA } from './MobileStickyCTA';
+export { default as TrustBenefits } from './TrustBenefits';

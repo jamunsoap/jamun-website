@@ -79,7 +79,7 @@ export const FALLBACK_IMAGE_DATA_URL = `data:image/svg+xml;utf8,<svg xmlns="http
 export const IMAGE_ASSETS = {
   // Hero Main Visual
   heroBanner: {
-    src: "https://images.unsplash.com/photo-1608248597560-84145952b1b3?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/bath-soap-half.png",
     alt: "Jamun Soap — Pure Ayurvedic Organic Antioxidant Bar",
     width: 1200,
     height: 1200,
@@ -91,7 +91,7 @@ export const IMAGE_ASSETS = {
 
   // Products
   productSingleBar: {
-    src: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?q=80&w=800&auto=format&fit=crop",
+    src: "/images/front-box-jamun.png",
     alt: "Jamun Soap Single Bar - 125g Pure Herbal Skin Detox",
     width: 800,
     height: 800,
@@ -102,7 +102,7 @@ export const IMAGE_ASSETS = {
   },
 
   productTrioPack: {
-    src: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=800&auto=format&fit=crop",
+    src: "/images/3pack-combo.png",
     alt: "Jamun Soap Trio Saver Pack - 3 x 125g Bars",
     width: 800,
     height: 800,
@@ -113,7 +113,7 @@ export const IMAGE_ASSETS = {
   },
 
   productGiftBox: {
-    src: "https://images.unsplash.com/photo-1547793548-7a0e7dfdb24f?q=80&w=800&auto=format&fit=crop",
+    src: "/images/front-box-all.png",
     alt: "Jamun Soap Royal Heritage Gift Set with Natural Loofah",
     width: 800,
     height: 800,
@@ -125,7 +125,7 @@ export const IMAGE_ASSETS = {
 
   // About Page / Brand Story
   aboutStory: {
-    src: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1000&auto=format&fit=crop",
+    src: "/images/soap-process-horizontal.png",
     alt: "Handcrafted Herbal Ayurvedic Jamun Extraction Process",
     width: 1000,
     height: 750,
@@ -137,7 +137,7 @@ export const IMAGE_ASSETS = {
 
   // Botanical Leaf Watermark / Seal
   naturalSeal: {
-    src: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600&auto=format&fit=crop",
+    src: "/images/Jamun Soap Transparent Symboll.png",
     alt: "100% Natural Ayurvedic Seal",
     width: 600,
     height: 600,
@@ -148,7 +148,7 @@ export const IMAGE_ASSETS = {
   },
   // Contact Page Lifestyle
   contactLifestyle: {
-    src: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/box-with-soap.png",
     alt: "Jamun Soap Natural Botanical Skincare Lifestyle",
     width: 1200,
     height: 700,
@@ -161,7 +161,7 @@ export const IMAGE_ASSETS = {
   // Ingredients Showcase Catalog
   ingredients: {
     jamun: {
-      src: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?q=80&w=600&auto=format&fit=crop",
+      src: "/images/front-box-jamun2.png",
       alt: "Rich Jamun Berry Fruit Extract - Ellagic Acid & Antioxidants",
       width: 600,
       height: 450,
@@ -170,7 +170,7 @@ export const IMAGE_ASSETS = {
       blurDataURL: BRAND_BLUR_URLS.royalBerry,
     },
     sandalwood: {
-      src: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=600&auto=format&fit=crop",
+      src: "/images/front-box-sandlwood.png",
       alt: "Pure Ayurvedic Chandan Sandalwood Essential Oil",
       width: 600,
       height: 450,
@@ -179,7 +179,7 @@ export const IMAGE_ASSETS = {
       blurDataURL: BRAND_BLUR_URLS.creamSand,
     },
     goatMilk: {
-      src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?q=80&w=600&auto=format&fit=crop",
+      src: "/images/milk.png",
       alt: "Gentle Goat Milk Moisture & Lactic Acid",
       width: 600,
       height: 450,
@@ -188,7 +188,7 @@ export const IMAGE_ASSETS = {
       blurDataURL: BRAND_BLUR_URLS.softLilac,
     },
     rice: {
-      src: "https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=600&auto=format&fit=crop",
+      src: "/images/rice.png",
       alt: "Natural Organic Rice Grains Skincare Radiance",
       width: 600,
       height: 450,
@@ -196,6 +196,18 @@ export const IMAGE_ASSETS = {
       preset: IMAGE_PRESETS.card,
       blurDataURL: BRAND_BLUR_URLS.mulberryRose,
     },
+  },
+
+  // Brand Logo
+  brandLogo: {
+    src: "/images/logo.png",
+    alt: "Jadui Jamun Logo",
+  },
+
+  // Why Choose Jadui Jamun Section Image
+  whyJaduiJamun: {
+    src: "/images/why-jadui-jamun.png",
+    alt: "Why Choose Jadui Jamun",
   },
 } as const;
 

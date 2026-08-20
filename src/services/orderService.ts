@@ -59,7 +59,7 @@ function mapBackendOrder(backendOrder: any): Order {
           rating: 5,
           reviewCount: 1,
           inStock: true,
-          images: ["/product-main.webp"],
+          images: ["/images/front-box-all.png"],
           packOptions: [],
           ingredients: [],
           usageInstructions: [],

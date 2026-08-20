@@ -3,23 +3,20 @@ import type { Metadata } from 'next';
 import {
   ProductGallery,
   ProductInformation,
-  ProductStory,
   DetailedBenefits,
   IngredientStory,
-  HowToUse,
-  ProductAccordion,
   ReviewsSection,
   CustomerQA,
   MobileStickyCTA
 } from '@/components/product';
 import dynamic from "next/dynamic";
 
-const DynamicDetailedBenefits = dynamic(() => import("@/components/product").then((mod) => mod.DetailedBenefits), { ssr: true });
 const DynamicIngredientStory = dynamic(() => import("@/components/product").then((mod) => mod.IngredientStory), { ssr: true });
-const DynamicHowToUse = dynamic(() => import("@/components/product").then((mod) => mod.HowToUse), { ssr: true });
-const DynamicProductAccordion = dynamic(() => import("@/components/product").then((mod) => mod.ProductAccordion), { ssr: true });
 const DynamicReviewsSection = dynamic(() => import("@/components/product").then((mod) => mod.ReviewsSection), { ssr: true });
 const DynamicCustomerQA = dynamic(() => import("@/components/product").then((mod) => mod.CustomerQA), { ssr: true });
+const DynamicProductAccordion = dynamic(() => import("@/components/product/ProductAccordion"), { ssr: true });
+const DynamicHowToUse = dynamic(() => import("@/components/product/HowToUse"), { ssr: true });
+const DynamicTrustBenefits = dynamic(() => import("@/components/product").then((mod) => mod.TrustBenefits), { ssr: true });
 
 export const metadata: Metadata = {
   title: 'Jadui Jamun Natural Clarifying Soap | Premium Skincare',
@@ -59,41 +56,36 @@ export default function ProductPage() {
       <div className="mx-auto max-w-[1440px] px-5 xl:px-[80px] 2xl:px-[100px] min-[1920px]:px-[140px] pt-8 md:pt-12">
         
         {/* Main Product Area (Hero Layout) */}
-        <section className="flex flex-col md:flex-row gap-8 lg:gap-12 relative mb-[80px]">
-          {/* Left Side: Sticky Product Gallery (45% width on desktop) */}
-          <div className="w-full md:w-[45%] md:sticky md:top-[120px] self-start">
+        <section className="flex flex-col md:flex-row gap-8 lg:gap-12 relative mb-[80px] items-start">
+          {/* Left Side: Sticky Product Gallery (55% width on desktop) */}
+          <div className="w-full md:w-[55%] md:sticky md:top-[120px] self-start">
             <ProductGallery />
           </div>
           
-          {/* Right Side: Scrollable Product Information (55% width on desktop) */}
-          <div className="w-full md:w-[55%]">
+          {/* Right Side: Scrollable Product Information (45% width on desktop) */}
+          <div className="w-full md:w-[45%]">
             <ProductInformation />
           </div>
         </section>
-        
-        {/* Product Story */}
+
+        {/* Trust Indicators and Benefits Checklist */}
         <section className="mb-[80px]">
-          <ProductStory />
+          <DynamicTrustBenefits />
         </section>
-        
-        {/* Detailed Benefits */}
+
+        {/* Product Details (Accordion) */}
         <section className="mb-[80px]">
-          <DynamicDetailedBenefits />
+          <DynamicProductAccordion />
         </section>
-        
-        {/* Ingredient Story */}
-        <section className="mb-[80px]">
-          <DynamicIngredientStory />
-        </section>
-        
+
         {/* How To Use */}
         <section className="mb-[80px]">
           <DynamicHowToUse />
         </section>
-        
-        {/* Product Accordion */}
+
+        {/* Ingredient Story */}
         <section className="mb-[80px]">
-          <DynamicProductAccordion />
+          <DynamicIngredientStory />
         </section>
         
         {/* Reviews Section */}

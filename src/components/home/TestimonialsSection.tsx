@@ -72,25 +72,36 @@ export const TestimonialsSection: React.FC = () => {
         className="!mb-6"
       />
 
-      {/* Aggregate Rating Bar */}
-      <div className="flex flex-wrap items-center gap-4 mb-12 sm:mb-16 p-4.5 bg-white border border-[#E8E1D7] rounded-2xl shadow-[0_4px_20px_rgba(35,15,56,0.03)] max-w-lg">
-        <div>
-          <span className="text-3xl font-serif font-bold text-[var(--jamun-royal)]">4.9</span>
-          <span className="text-[var(--muted-slate-purple)] text-xs ml-1 font-sans">/ 5.0</span>
-        </div>
-        <div className="flex flex-col font-sans">
-          <div className="flex text-amber-500 text-lg tracking-tight">★★★★★</div>
-          <span className="text-[11px] text-[var(--muted-slate-purple)] font-medium mt-0.5">
-            Based on 1,200+ verified customer reviews
-          </span>
-        </div>
-        <div className="flex gap-2 sm:ml-auto font-sans">
-          <span className="text-[10px] font-bold bg-[#FAF8F5] text-[var(--jamun-royal)] px-3 py-1 rounded-full border border-[#E8E1D7]">
-            Google 4.9★
-          </span>
-          <span className="text-[10px] font-bold bg-emerald-50 text-[var(--botanical-leaf-green)] px-3 py-1 rounded-full border border-emerald-200">
-            100% Authentic
-          </span>
+      {/* Aggregate Rating Bar (Summary Card) */}
+      <div className="flex flex-col items-start mb-12 sm:mb-16 w-full max-w-4xl">
+        <div className="bg-white border border-[#E8E1D7] rounded-[24px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between w-full shadow-[0_4px_20px_rgba(35,15,56,0.03)] gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-center sm:text-left">
+            {/* Huge 4.9 */}
+            <div className="flex items-baseline">
+              <span className="text-[64px] font-serif font-semibold text-[var(--jamun-royal)] tracking-tighter leading-none">4.9</span>
+              <span className="text-2xl text-[var(--muted-slate-purple)] font-sans ml-2">/ 5.0</span>
+            </div>
+
+            {/* Stars and Reviews count */}
+            <div className="flex flex-col items-center sm:items-start gap-2 mt-1 sm:mt-2">
+              <div className="text-amber-500 text-3xl tracking-[0.15em] leading-none">
+                ★★★★★
+              </div>
+              <p className="text-base text-[var(--muted-slate-purple)] font-medium font-sans mt-1">
+                Based on 1,200+ verified customer reviews
+              </p>
+            </div>
+          </div>
+          
+          {/* Tags */}
+          <div className="flex items-center gap-3 mt-4 sm:mt-0 shrink-0">
+            <span className="px-4 py-2 rounded-full border border-[#E8E1D7] bg-[#FAF8F5] text-xs font-bold text-[var(--jamun-midnight)] tracking-wide shadow-2xs">
+              Google 4.9★
+            </span>
+            <span className="px-4 py-2 rounded-full bg-[#E8F5E9] text-green-700 border border-green-200 text-xs font-bold tracking-wide shadow-2xs">
+              100% Authentic
+            </span>
+          </div>
         </div>
       </div>
 

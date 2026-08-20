@@ -66,19 +66,19 @@ export const BestsellersSection: React.FC = () => {
   };
 
   return (
-    <Section containerized={false} id="shop" className="scroll-mt-24 bg-[#FAF8F5]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6" ref={ref}>
+    <Section type="normal" id="shop" className="scroll-mt-24 bg-[#FAF8F5]">
+      <div ref={ref}>
         {/* Section Header */}
         <SectionHeader
           tag="THE BOTANICAL COLLECTION"
           title="Curated Formulations & Ritual Packs"
           subtitle="Each bar is cured for 21 days to yield rich, non-melting lather with potent botanical actives."
-          align="center"
+          align="left"
           reveal={true}
         />
 
         {/* 3 Product Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
           {products.map((item, idx) => (
             <div
               key={item.id}
@@ -89,10 +89,10 @@ export const BestsellersSection: React.FC = () => {
               }`}
             >
               {/* Product Visual Frame */}
-              <div className="relative w-full h-[280px] bg-gradient-to-b from-[#FAF8F5] to-[#F5EDE6]/60 flex items-center justify-center p-8 overflow-hidden">
+              <div className="relative w-full aspect-[1402/1122] overflow-hidden">
                 {/* Badge Tag */}
                 <span
-                  className={`absolute top-4 left-4 text-[10px] font-bold uppercase tracking-[0.16em] px-3.5 py-1.5 rounded-full border shadow-2xs z-10 select-none ${
+                  className={`absolute top-4 left-4 text-[10px] font-bold uppercase tracking-[0.16em] px-3.5 py-1.5 rounded-full border shadow-2xs z-10  ${
                     item.isFeatured
                       ? "bg-[var(--jamun-royal)] text-white border-transparent"
                       : "bg-white/90 text-[var(--jamun-royal)] border-[#E8E1D7]"
@@ -110,7 +110,7 @@ export const BestsellersSection: React.FC = () => {
                     alt={item.title}
                     fill
                     preset="card"
-                    className="object-contain p-4 transition-transform duration-700 ease-out group-hover:scale-108 drop-shadow-md"
+                    className="object-cover w-full h-full transition-transform duration-700 ease-out drop-shadow-md"
                   />
                 </Link>
               </div>
@@ -126,7 +126,7 @@ export const BestsellersSection: React.FC = () => {
                   </div>
 
                   <Link href={`/product/jadui-jamun-soap?pack=${item.packOption.id}`}>
-                    <h3 className="text-xl font-serif font-semibold text-[var(--jamun-royal)] group-hover:text-[var(--jamun-berry)] transition-colors leading-tight">
+                    <h3 className="text-xl font-serif font-semibold text-[var(--jamun-royal)] transition-colors leading-tight">
                       {item.title}
                     </h3>
                   </Link>
@@ -168,15 +168,6 @@ export const BestsellersSection: React.FC = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Guarantee Banner */}
-        <div className="mt-16 text-center text-xs text-[var(--muted-slate-purple)] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 select-none font-sans">
-          <span>🛡️ 100% Genuine Ayurvedic Formulation</span>
-          <span className="hidden sm:inline">•</span>
-          <span>⚡ Same Day Dispatch</span>
-          <span className="hidden sm:inline">•</span>
-          <span>🔒 256-Bit SSL Encrypted Checkout</span>
         </div>
       </div>
     </Section>

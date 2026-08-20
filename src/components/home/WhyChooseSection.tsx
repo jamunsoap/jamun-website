@@ -59,14 +59,14 @@ export const WhyChooseSection: React.FC = () => {
         />
 
         {/* 3x2 Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
           {benefits.map((card, idx) => (
             <div
               key={idx}
-              className={`reveal reveal-delay-${Math.min(idx + 1, 5)} p-7 rounded-[22px] bg-white border border-[#E8E1D7] shadow-[0_4px_20px_rgba(35,15,56,0.03)] hover:shadow-[0_12px_35px_rgba(35,15,56,0.07)] hover:border-[var(--jamun-royal)] transition-all duration-300 flex flex-col justify-between group`}
+              className={`reveal reveal-delay-${Math.min(idx + 1, 5)} p-4 sm:p-5 rounded-[22px] bg-white border border-[#E8E1D7] shadow-[0_4px_20px_rgba(35,15,56,0.03)] hover:shadow-[0_12px_35px_rgba(35,15,56,0.07)] hover:border-[var(--jamun-royal)] transition-all duration-300 flex flex-col justify-between group`}
             >
               <div>
-                <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center justify-between mb-3">
                   <span className="text-2xl p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E1D7] group-hover:scale-105 transition-transform">
                     {card.icon}
                   </span>
@@ -75,7 +75,7 @@ export const WhyChooseSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="font-serif font-semibold text-xl text-[var(--jamun-royal)] mb-2.5">
+                <h3 className="font-serif font-semibold text-xl text-[var(--jamun-royal)] mb-1.5">
                   {card.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--muted-slate-purple)] leading-relaxed font-sans">
@@ -83,9 +83,9 @@ export const WhyChooseSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#E8E1D7]/60 flex items-center gap-1.5 text-[11px] font-semibold text-[var(--jamun-royal)]">
-                <span>100% Pure Active</span>
-                <span>✦</span>
+              <div className="mt-4 pt-3 border-t border-[#E8E1D7]/60 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted-slate-purple)]">
+                <span>100% PURE ACTIVE</span>
+                <span className="text-xs">✦</span>
               </div>
             </div>
           ))}

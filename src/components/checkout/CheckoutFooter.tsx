@@ -9,7 +9,7 @@ interface CheckoutFooterProps {
 
 export default function CheckoutFooter({ onClose }: CheckoutFooterProps) {
   return (
-    <div className="w-full text-center px-4 py-2 mt-2 select-none">
+    <div className="w-full text-center px-4 py-2 mt-2 ">
       <p className="text-[10px] text-[var(--muted-slate-purple)] leading-relaxed">
         By continuing, you agree to our{" "}
         <Link 

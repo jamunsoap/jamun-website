@@ -78,8 +78,12 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${playfairDisplay.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col selection:bg-[var(--jamun-lilac)] selection:text-[var(--jamun-midnight)]">
+      <body 
+        className="min-h-full flex flex-col selection:bg-[var(--jamun-lilac)] selection:text-[var(--jamun-midnight)]"
+        suppressHydrationWarning
+      >
         <RootProviders>
           <Navbar />
           <main className="w-full flex flex-col overflow-x-hidden">{children}</main>

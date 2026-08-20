@@ -50,13 +50,18 @@ export default function OrderSummary() {
                 className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--jamun-lilac)]/15 last:border-0 last:pb-0"
               >
                 {/* Thumbnail */}
-                <div className="w-[50px] h-[50px] bg-[#F2DDD0] rounded-lg overflow-hidden relative shrink-0 border border-[#D0B1D4]/20">
+                <div className="w-[50px] aspect-[1402/1122] rounded-lg overflow-hidden relative shrink-0 border border-[#D0B1D4]/20">
                   <OptimizedImage
-                    src={IMAGE_ASSETS.productSingleBar.src}
+                    src={
+                      item.selectedPack.quantity === 3
+                        ? IMAGE_ASSETS.productTrioPack.src
+                        : item.selectedPack.quantity >= 5
+                        ? IMAGE_ASSETS.productGiftBox.src
+                        : IMAGE_ASSETS.productSingleBar.src
+                    }
                     alt={item.product.title}
                     fill
                     preset="thumbnail"
-                    blurDataURL={IMAGE_ASSETS.productSingleBar.blurDataURL}
                     className="object-cover"
                   />
                 </div>

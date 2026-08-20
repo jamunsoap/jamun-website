@@ -8,20 +8,20 @@ export const jaduiJamunSoap: Product = {
   tagline: 'Experience Natural Freshness Everyday',
   description: 'A refreshing handcrafted soap enriched with Jamun, Sandalwood, Goat Milk and Rice for naturally fresh and healthy-looking skin.',
   rating: 4.9,
-  reviewCount: 124,
+  reviewCount: 1224,
   badgeText: 'Save 25%',
   inStock: true,
   images: [
-    '/product-main.webp',
-    '/product-texture.webp',
-    '/ingredients.webp',
-    '/lifestyle.webp',
-    '/benefits.webp'
+    '/images/front-box-all.png',
+    '/images/box-with-soap.png',
+    '/images/only-soap.png',
+    '/images/open-box-soap.png',
+    '/images/why-jadui-jamun.png'
   ],
   packOptions: [
     {
       id: 'pack-1',
-      name: '1 Bar',
+      name: '1 Soap',
       quantity: 1,
       price: 299,
       originalPrice: 399,
@@ -81,6 +81,24 @@ export const jaduiJamunSoap: Product = {
       date: '2026-08-01',
       title: 'Amazing',
       comment: 'The fragrance is amazing and the soap feels very refreshing.',
+      verifiedBuyer: true
+    },
+    {
+      id: 'rev-2',
+      author: 'Neha P.',
+      rating: 5,
+      date: '2026-08-05',
+      title: 'Skin feels so soft',
+      comment: 'I have been using this soap for a week now, and my skin has never felt softer. The goat milk really works wonders!',
+      verifiedBuyer: true
+    },
+    {
+      id: 'rev-3',
+      author: 'Arjun K.',
+      rating: 5,
+      date: '2026-08-12',
+      title: 'Refreshing scent',
+      comment: 'Absolutely love the sandalwood and jamun mix. It is so refreshing to use after a long day at work.',
       verifiedBuyer: true
     }
   ],

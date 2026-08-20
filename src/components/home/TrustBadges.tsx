@@ -12,17 +12,17 @@ const badges = [
 
 export const TrustBadges: React.FC = () => {
   return (
-    <Section containerized={false} className="bg-[#FAF8F5] border-y border-[#E8E1D7] overflow-hidden select-none">
+    <Section containerized={false} className="bg-[#FAF8F5] border-y border-[#E8E1D7] overflow-hidden ">
       {/* Desktop: clean minimalist 5-hallmark row */}
-      <Container size="site">
-        <div className="hidden lg:grid grid-cols-5 gap-6">
+      <Container size="full" className="px-12 md:px-16 max-w-[1440px]">
+        <div className="hidden lg:flex justify-between w-full">
           {badges.map((badge, idx) => (
-            <div key={idx} className="flex items-center gap-3 group">
-              <span className="text-xl p-2 rounded-full bg-white border border-[#E8E1D7] shadow-2xs group-hover:scale-110 transition-transform">
+            <div key={idx} className="flex items-center gap-3">
+              <span className="text-xl p-2 rounded-full bg-white border border-[#E8E1D7] shadow-2xs">
                 {badge.icon}
               </span>
               <div className="flex flex-col justify-center">
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--jamun-royal)]">
+                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--jamun-royal)] whitespace-nowrap">
                   {badge.title}
                 </span>
               </div>
@@ -38,7 +38,7 @@ export const TrustBadges: React.FC = () => {
                 {badge.icon}
               </span>
               <div className="flex flex-col justify-center">
-                <span className="text-xs font-semibold tracking-wider text-[var(--jamun-royal)]">
+                <span className="text-xs font-semibold tracking-wider text-[var(--jamun-royal)] whitespace-nowrap">
                   {badge.title}
                 </span>
               </div>

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/hooks/useCart";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { IMAGE_ASSETS } from "@/lib/images";
 
 /**
  * 🍇 JADUI JAMUN — Modern Apothecary Luxury Floating Navbar
@@ -71,8 +73,13 @@ export const Navbar: React.FC = () => {
       >
         {/* 1. BRAND LOGOTYPE (Left) */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--jamun-royal)] text-[#FAF8F5] flex items-center justify-center text-sm shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <span className="font-serif italic font-bold">J</span>
+          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
+            <OptimizedImage
+              src={IMAGE_ASSETS.brandLogo.src}
+              alt={IMAGE_ASSETS.brandLogo.alt}
+              fill
+              className="object-contain"
+            />
           </div>
           <div className="flex flex-col">
             <span className="font-serif font-semibold text-lg sm:text-xl tracking-[-0.02em] text-[var(--jamun-royal)] group-hover:text-[var(--jamun-berry)] transition-colors leading-tight">

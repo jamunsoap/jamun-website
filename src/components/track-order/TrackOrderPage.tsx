@@ -65,7 +65,7 @@ export default function TrackOrderPage() {
         
         {/* Page Hero Headers */}
         <div className="text-center flex flex-col gap-2 py-4">
-          <h1 className="text-display text-[var(--jamun-royal)] font-serif font-extrabold">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-normal leading-[1.15] tracking-[-0.02em] text-[var(--jamun-royal)]">
             {order ? "🎉 Shipment Journey" : "Track Your Order"}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--muted-slate-purple)] font-medium max-w-sm mx-auto leading-relaxed">

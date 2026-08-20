@@ -82,7 +82,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     >
       {/* Branded Vector Frame Placeholder (Visible while loading so space is NEVER empty) */}
       {!isLoaded && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 border border-[var(--jamun-lilac)]/30 rounded-[inherit] z-0 select-none">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 border border-[var(--jamun-lilac)]/30 rounded-[inherit] z-0 ">
           <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/90 shadow-sm border border-[var(--jamun-lilac)]/40 flex items-center justify-center text-xl sm:text-2xl mb-1.5 animate-pulse">
             🍇
           </div>

@@ -90,13 +90,19 @@ export const CartPageContent: React.FC = () => {
                 className="bg-white border border-[var(--jamun-lilac)]/45 rounded-2xl p-4 sm:p-5 shadow-xs flex gap-4 sm:gap-6 items-center"
               >
                 {/* Product Image Thumbnail */}
-                <div className="relative w-20 h-20 sm:w-24 sm:h-24 bg-[#F2DDD0]/40 rounded-xl overflow-hidden shrink-0 flex items-center justify-center p-2">
+                <div className="relative w-20 sm:w-24 aspect-[1402/1122] rounded-xl overflow-hidden shrink-0">
                   <OptimizedImage
-                    src={item.product.images[0] || IMAGE_ASSETS.productSingleBar.src}
+                    src={
+                      item.selectedPack.quantity === 3
+                        ? IMAGE_ASSETS.productTrioPack.src
+                        : item.selectedPack.quantity >= 5
+                        ? IMAGE_ASSETS.productGiftBox.src
+                        : IMAGE_ASSETS.productSingleBar.src
+                    }
                     alt={item.product.title}
                     fill
                     preset="thumbnail"
-                    className="object-contain"
+                    className="object-cover"
                   />
                 </div>
 

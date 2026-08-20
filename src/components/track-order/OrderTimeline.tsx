@@ -49,7 +49,7 @@ export default function OrderTimeline({ orderStatus }: OrderTimelineProps) {
       </h4>
 
       {/* Desktop Horizontal Timeline (md:flex) */}
-      <div className="hidden md:flex items-start justify-between w-full relative py-4 px-2 select-none">
+      <div className="hidden md:flex items-start justify-between w-full relative py-4 px-2 ">
         {steps.map((step, idx) => {
           const isCompleted = step.level < currentLevel;
           const isCurrent = step.level === currentLevel;
@@ -104,7 +104,7 @@ export default function OrderTimeline({ orderStatus }: OrderTimelineProps) {
       </div>
 
       {/* Mobile Vertical Timeline (md:hidden) */}
-      <div className="flex md:hidden flex-col gap-6 relative pl-6 select-none border-l-2 border-dashed border-[var(--jamun-lilac)]/30 ml-4 py-2">
+      <div className="flex md:hidden flex-col gap-6 relative pl-6  border-l-2 border-dashed border-[var(--jamun-lilac)]/30 ml-4 py-2">
         {steps.map((step, idx) => {
           const isCompleted = step.level < currentLevel;
           const isCurrent = step.level === currentLevel;

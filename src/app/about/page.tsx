@@ -55,7 +55,7 @@ const CardLeafPattern = () => (
   <svg
     viewBox="0 0 100 100"
     fill="currentColor"
-    className="absolute -right-4 -bottom-4 w-20 h-20 text-[#D0B1D4] opacity-[0.05] group-hover:opacity-[0.12] transition-opacity duration-300 pointer-events-none select-none"
+    className="absolute -right-4 -bottom-4 w-20 h-20 text-[#D0B1D4] opacity-[0.05] group-hover:opacity-[0.12] transition-opacity duration-300 pointer-events-none "
   >
     <path d="M10 90C30 70 60 50 80 10C75 30 55 55 10 90Z" />
     <path d="M10 90C45 60 65 35 80 10" stroke="currentColor" strokeWidth="0.8" />
@@ -91,11 +91,11 @@ export default function AboutPage() {
         <Grid cols={2} gap="section" className="items-center max-w-6xl mx-auto">
           {/* Left Column: Hero Text Content */}
           <div className="flex flex-col justify-center text-left space-y-5 pr-0 lg:pr-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B205D]">
+            <span className="text-[13px] font-bold uppercase tracking-[0.25em] text-[#6B205D] font-sans">
               OUR JOURNEY
             </span>
             
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl text-[var(--jamun-royal)] font-serif font-semibold leading-[1.1] tracking-[-0.01em]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] text-[var(--jamun-royal)] font-serif font-normal leading-[1.15] tracking-[-0.02em]">
               The Jamun Soap Story
             </h1>
             
@@ -109,14 +109,14 @@ export default function AboutPage() {
           </div>
 
           {/* Right Column: Premium Framed Product Story Visual (Organic Leaf Shape) */}
-          <div className="relative w-full rounded-[80px_20px_80px_20px] overflow-hidden shadow-[0_12px_36px_rgba(57,25,89,0.06)] border border-[#D0B1D4]/45 h-[300px] sm:h-[380px] lg:h-[450px] bg-[#F3EBF5]/40 group">
+          <div className="relative w-full rounded-[80px_20px_80px_20px] overflow-hidden shadow-[0_12px_36px_rgba(57,25,89,0.06)] border border-[#D0B1D4]/45 aspect-[1448/1086] group">
             <OptimizedImage
-              src={IMAGE_ASSETS.aboutStory.src}
+              src="/images/open-box-soap.png"
               alt="Jamun Soap — Premium Lifestyle Natural Skincare Bar"
               fill
               priority
               preset="gallery"
-              className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-cover w-full h-full"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--jamun-midnight)]/30 via-transparent to-transparent pointer-events-none" />
             
@@ -124,6 +124,35 @@ export default function AboutPage() {
             <span className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold text-[#391959] border border-white/90 shadow-sm tracking-wide">
               🌱 Natural Extraction
             </span>
+          </div>
+        </Grid>
+      </Section>
+
+      {/* 1b. Why Jamun Soap Was Born Section */}
+      <Section type="normal" className="bg-[#FAF8F5] border-t border-[#D0B1D4]/20">
+        <Grid cols={2} gap="section" className="items-center max-w-6xl mx-auto">
+          {/* Left Column: Image */}
+          <div className="relative w-full rounded-[20px_80px_20px_80px] overflow-hidden shadow-[0_12px_36px_rgba(57,25,89,0.06)] border border-[#D0B1D4]/45 aspect-[1402/1122] group order-2 md:order-1">
+            <OptimizedImage
+              src="/images/soap-info.png"
+              alt="Why Jamun Soap Was Born"
+              fill
+              preset="gallery"
+              className="object-cover w-full h-full"
+            />
+          </div>
+
+          {/* Right Column: Text */}
+          <div className="flex flex-col justify-center text-left space-y-5 pl-0 lg:pl-6 order-1 md:order-2">
+            <span className="text-[13px] font-bold uppercase tracking-[0.25em] text-[#39770A] font-sans">
+              THE APOTHECARY ADVANTAGE
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-[var(--jamun-royal)] font-serif font-normal leading-[1.15] tracking-[-0.02em]">
+              Why Jamun Soap Was Born
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--jamun-midnight)] leading-relaxed font-sans">
+              We noticed a gap that no one was talking about: daily bathing with regular soaps was harming the skin instead of healing it. What if skincare didn't start after the shower, but right in it? This simple question became our foundation. Jamun Soap was born out of a desire to bring pure goodness into modern routines. Our signature <strong>Natural Jamun Soap</strong> is anchored to the idea of repairing long-term skin damage, transforming a harsh routine into a healing ritual.
+            </p>
           </div>
         </Grid>
       </Section>
@@ -169,7 +198,7 @@ export default function AboutPage() {
               tag="THE CRAFTSMANSHIP"
               title="How It's Made"
               subtitle="We believe true luxury cannot be mass-produced. Every bar of Jadui Jamun is a result of patience, precision, and a deep respect for traditional apothecary methods."
-              align="center"
+              align="left"
             />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative">
@@ -213,15 +242,15 @@ export default function AboutPage() {
 
       {/* 4. Redesigned Make Your Daily Bath A Natural Skincare Ritual Section */}
       <Section type="normal" className="bg-[var(--background)]">
-        <div className="w-full rounded-[32px_12px_32px_12px] bg-[#1F0F2E] text-white py-10 px-6 sm:py-12 sm:px-10 text-center shadow-[0_10px_30px_rgba(31,15,46,0.12)] relative overflow-hidden max-w-4xl mx-auto">
+        <div className="w-full rounded-[32px_12px_32px_12px] bg-[#1F0F2E] text-white py-8 px-6 sm:py-8 sm:px-10 text-center shadow-[0_10px_30px_rgba(31,15,46,0.12)] relative overflow-hidden max-w-4xl mx-auto">
           {/* Subtle floral watermark effect */}
           <div className="absolute inset-0 bg-[#391959]/10 pointer-events-none" />
           
           <div className="relative z-10 flex flex-col items-center max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl text-white mb-2 font-serif font-semibold leading-[1.2]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] text-white mb-2 font-serif font-normal leading-[1.15] tracking-[-0.02em]">
               Make Your Daily Bath A Natural Skincare Ritual
             </h2>
-            <p className="text-sm sm:text-base text-white/90 mb-6 leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-[16px] text-white/90 mb-5 leading-relaxed max-w-xl font-sans">
               Experience the healing blend of Jamun, Sandalwood, Goat Milk &amp; Rice. 100% natural care for your daily bath.
             </p>
             
@@ -237,7 +266,7 @@ export default function AboutPage() {
               </Link>
 
               {/* 3 Trust Badges Row */}
-              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-white/80 pt-4 border-t border-white/10 w-full max-w-md select-none">
+              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-white/80 pt-4 border-t border-white/10 w-full max-w-md ">
                 <span>🌿 100% Natural</span>
                 <span>•</span>
                 <span>✨ Visible Results</span>

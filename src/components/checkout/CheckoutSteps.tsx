@@ -14,7 +14,7 @@ export default function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
   ];
 
   return (
-    <div className="w-full flex items-center justify-center py-4 select-none">
+    <div className="w-full flex items-center justify-center py-4 ">
       <div className="flex items-center gap-2 sm:gap-4 max-w-md w-full justify-between px-4">
         {steps.map((step, idx) => (
           <React.Fragment key={step.number}>

@@ -69,13 +69,13 @@ export const IngredientsShowcase: React.FC = () => {
               className={`reveal reveal-delay-${Math.min(idx + 1, 5)} group rounded-[24px] bg-white border border-[#E8E1D7] shadow-[0_4px_20px_rgba(35,15,56,0.03)] overflow-hidden transition-all duration-500 hover:shadow-[0_16px_40px_rgba(35,15,56,0.08)] hover:border-[var(--jamun-royal)] flex flex-col justify-between`}
             >
               {/* Visual Container with Macroscopic Zoom */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5EDE6]">
+              <div className="relative aspect-[1402/1122] w-full overflow-hidden">
                 <OptimizedImage
                   src={item.image.src}
                   alt={item.image.alt}
                   fill
                   preset="card"
-                  className="object-cover w-full h-full transition-transform duration-1000 ease-out group-hover:scale-110"
+                  className="object-cover w-full h-full drop-shadow-md"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#160A24]/30 via-transparent to-transparent pointer-events-none" />
 
@@ -108,20 +108,7 @@ export const IngredientsShowcase: React.FC = () => {
           ))}
         </div>
 
-        {/* Bottom Section Call-out */}
-        <div className="mt-14 pt-8 border-t border-[#E8E1D7] flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-sm font-serif italic text-[var(--jamun-royal)]">
-            <span>🍃</span>
-            <span>Handcrafted in small, cold-cured batches in Gujarat, India.</span>
-          </div>
-          <Link
-            href="/product/jadui-jamun-soap"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-white bg-[var(--jamun-royal)] px-6 py-2.5 rounded-full shadow-sm hover:bg-[var(--deep-plum)] transition-all"
-          >
-            <span>Explore Formulations</span>
-            <span>→</span>
-          </Link>
-        </div>
+
       </div>
     </Section>
   );

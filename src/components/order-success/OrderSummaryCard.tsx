@@ -30,14 +30,19 @@ export default function OrderSummaryCard({
       <div className="flex flex-col gap-4">
         {items.map((item) => (
           <div key={item.id} className="flex items-center gap-4">
-            {/* Product image (90x90px) */}
-            <div className="w-[80px] h-[80px] bg-[#F2DDD0] rounded-xl overflow-hidden relative shrink-0 border border-[#D0B1D4]/25">
+            {/* Product image (80px width, aspect ratio 1.25 to fit product images exactly) */}
+            <div className="w-[80px] aspect-[1402/1122] rounded-xl overflow-hidden relative shrink-0 border border-[#D0B1D4]/25">
               <OptimizedImage
-                src={IMAGE_ASSETS.productSingleBar.src}
+                src={
+                  item.selectedPack.quantity === 3
+                    ? IMAGE_ASSETS.productTrioPack.src
+                    : item.selectedPack.quantity >= 5
+                    ? IMAGE_ASSETS.productGiftBox.src
+                    : IMAGE_ASSETS.productSingleBar.src
+                }
                 alt={item.product.title}
                 fill
                 preset="thumbnail"
-                blurDataURL={IMAGE_ASSETS.productSingleBar.blurDataURL}
                 className="object-cover"
               />
             </div>

@@ -23,7 +23,7 @@ export default function FinalCTA() {
       <div className="absolute bottom-[-50px] right-[-50px] w-64 h-64 bg-[var(--jamun-berry)]/20 rounded-full blur-3xl pointer-events-none" />
       
       <div className="relative z-10 flex flex-col items-center max-w-2xl mx-auto">
-        <h2 className="text-display text-white mb-6">Experience The Magic Of Jadui Jamun</h2>
+        <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-normal leading-[1.15] tracking-[-0.02em] text-white mb-6">Experience The Magic Of Jadui Jamun</h2>
         <p className="text-white/80 text-lg mb-8 max-w-md">
           Join 120+ happy customers in discovering the refreshing skincare ritual inspired by nature.
         </p>
