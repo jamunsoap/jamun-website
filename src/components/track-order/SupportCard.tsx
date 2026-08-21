@@ -11,17 +11,17 @@ export default function SupportCard() {
       </div>
       
       <div className="flex flex-col gap-1">
-        <h4 className="font-serif font-bold text-sm text-[var(--jamun-royal)]">
+        <h4 className="font-serif font-bold text-base text-[var(--jamun-royal)]">
           Need Help with Your Shipment?
         </h4>
-        <p className="text-[11px] text-[var(--muted-slate-purple)] max-w-sm font-medium leading-relaxed">
+        <p className="text-xs text-[var(--muted-slate-purple)] max-w-sm font-medium leading-relaxed">
           If you have any questions or experience delays, our support team is available 24/7.
         </p>
       </div>
 
       <div className="mt-1.5 w-full max-w-xs">
         <Link href="/contact" className="w-full">
-          <button className="w-full h-10 bg-white hover:bg-[var(--soft-lilac-mist)]/50 border border-[var(--jamun-royal)]/30 text-[var(--jamun-royal)] font-bold text-xs rounded-xl cursor-pointer transition-colors">
+          <button className="w-full h-11 bg-white hover:bg-[var(--soft-lilac-mist)]/50 border border-[var(--jamun-royal)]/30 text-[var(--jamun-royal)] font-bold text-sm rounded-xl cursor-pointer transition-colors">
             Contact Us
           </button>
         </Link>

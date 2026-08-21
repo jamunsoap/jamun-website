@@ -20,17 +20,25 @@ export default function TrackOrderPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Auto-fetch if orderId and phone are present in URL
+  // Auto-fetch if orderId or phone is present in URL
   useEffect(() => {
-    if (queryOrderId && queryPhone) {
-      handleTrackLookup(queryOrderId, queryPhone);
+    if (queryOrderId || queryPhone) {
+      handleTrackLookup(queryOrderId || "", queryPhone || "", false);
     }
   }, [queryOrderId, queryPhone]);
 
-  const handleTrackLookup = async (orderId: string, phone: string) => {
+  const handleTrackLookup = async (orderId: string, phone: string, updateUrl: boolean = true) => {
     setLoading(true);
     setErrorMsg(null);
     try {
+      // Update URL so it persists on refresh
+      if (updateUrl) {
+        const params = new URLSearchParams();
+        if (orderId) params.set("orderId", orderId.trim());
+        if (phone) params.set("phone", phone.trim());
+        router.push(`/track-order?${params.toString()}`);
+      }
+
       // Query using orderId first, fallback to phone if not provided
       const query = orderId ? orderId.trim() : phone.trim();
       const res = await orderService.trackOrder(query);
@@ -65,10 +73,10 @@ export default function TrackOrderPage() {
         
         {/* Page Hero Headers */}
         <div className="text-center flex flex-col gap-2 py-4">
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-normal leading-[1.15] tracking-[-0.02em] text-[var(--jamun-royal)]">
+          <h1 className="text-4xl sm:text-5xl lg:text-[46px] font-serif font-normal leading-[1.15] tracking-[-0.02em] text-[var(--jamun-royal)]">
             {order ? "🎉 Shipment Journey" : "Track Your Order"}
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--muted-slate-purple)] font-medium max-w-sm mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--muted-slate-purple)] font-medium max-w-sm mx-auto leading-relaxed">
             {order 
               ? "See the real-time shipping progress of your Jadui Jamun Soap order."
               : "Enter your order details to know your delivery status."
@@ -98,7 +106,7 @@ export default function TrackOrderPage() {
             {/* Back button */}
             <button
               onClick={handleResetSearch}
-              className="w-full text-center text-xs font-semibold text-[var(--jamun-royal)] hover:underline py-2 cursor-pointer mt-2 bg-transparent border-none"
+              className="w-full text-center text-sm font-semibold text-[var(--jamun-royal)] hover:underline py-2 cursor-pointer mt-2 bg-transparent border-none"
             >
               ← Track another order
             </button>
