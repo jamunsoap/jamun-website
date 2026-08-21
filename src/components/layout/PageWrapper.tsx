@@ -21,6 +21,9 @@ export const PageWrapper: React.FC<PageWrapperProps> = ({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Instantly scroll to top on page navigation
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    
     // Small delay ensures browser registers the transition from 0 to 1
     const timer = setTimeout(() => setMounted(true), 50);
     return () => clearTimeout(timer);

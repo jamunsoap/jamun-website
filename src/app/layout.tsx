@@ -86,7 +86,7 @@ export default function RootLayout({
       >
         <RootProviders>
           <Navbar />
-          <main className="w-full flex flex-col overflow-x-hidden">{children}</main>
+          <main className="w-full flex flex-col overflow-x-hidden pt-[88px] sm:pt-[96px]">{children}</main>
           <Footer />
         </RootProviders>
       </body>

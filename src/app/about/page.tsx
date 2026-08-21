@@ -87,7 +87,7 @@ export default function AboutPage() {
   return (
     <PageWrapper>
       {/* 1. Redesigned Asymmetric Editorial Hero Section */}
-      <Section type="hero" className="relative !pt-10 sm:!pt-12 md:!pt-14 lg:!pt-16">
+      <Section type="hero" className="relative">
         <Grid cols={2} gap="section" className="items-center max-w-6xl mx-auto">
           {/* Left Column: Hero Text Content */}
           <div className="flex flex-col justify-center text-left space-y-5 pr-0 lg:pr-6">

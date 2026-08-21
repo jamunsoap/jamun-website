@@ -13,6 +13,19 @@ export default function ReviewsSection() {
   const [email, setEmail] = useState("");
   const [comment, setComment] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  
+  // Pagination State
+  const [currentPage, setCurrentPage] = useState(0);
+  const reviewsPerPage = 3;
+  const totalPages = Math.ceil(reviews.length / reviewsPerPage);
+
+  const handleNext = () => {
+    setCurrentPage((prev) => (prev + 1) % totalPages);
+  };
+
+  const handlePrev = () => {
+    setCurrentPage((prev) => (prev - 1 + totalPages) % totalPages);
+  };
 
   // Submit review form (Mock)
   const handleSubmit = async (e: React.FormEvent) => {
@@ -186,8 +199,8 @@ export default function ReviewsSection() {
 
       {/* Review Grid Display */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-        {reviews.map((review) => (
-          <div key={review.id} className="card-jamun flex flex-col gap-4">
+        {reviews.slice(currentPage * reviewsPerPage, (currentPage + 1) * reviewsPerPage).map((review) => (
+          <div key={review.id} className="card-jamun flex flex-col gap-4 animate-in fade-in duration-500">
             <div className="flex justify-between items-start">
               {/* Star Row */}
               <div className="text-amber-500 tracking-widest text-xl">
@@ -205,14 +218,34 @@ export default function ReviewsSection() {
               &ldquo;{review.comment}&rdquo;
             </p>
 
-            {/* Author & Date info */}
+            {/* Author info */}
             <div className="mt-auto pt-4 border-t border-[#E8E1D7] flex items-center justify-between font-sans">
               <span className="text-[var(--jamun-royal)] text-base font-bold">— {review.author}</span>
-              <span className="text-xs font-semibold text-[var(--muted-slate-purple)]">{review.date}</span>
             </div>
           </div>
         ))}
       </div>
+
+      {/* Pagination Controls */}
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 mt-8">
+          <button
+            onClick={handlePrev}
+            className="w-10 h-10 rounded-full border border-[var(--jamun-lilac)] flex items-center justify-center text-[var(--jamun-royal)] hover:bg-[var(--jamun-royal)] hover:text-white transition-colors cursor-pointer"
+          >
+            ←
+          </button>
+          <span className="text-sm font-semibold text-[var(--muted-slate-purple)] font-sans">
+            Page {currentPage + 1} of {totalPages}
+          </span>
+          <button
+            onClick={handleNext}
+            className="w-10 h-10 rounded-full border border-[var(--jamun-lilac)] flex items-center justify-center text-[var(--jamun-royal)] hover:bg-[var(--jamun-royal)] hover:text-white transition-colors cursor-pointer"
+          >
+            →
+          </button>
+        </div>
+      )}
     </div>
   );
 }

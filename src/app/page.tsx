@@ -65,10 +65,10 @@ export const metadata: Metadata = {
  * Flow:
  * 1. HeroSection (Split landing: Left content / Right visual)
  * 2. TrustBadges (Full-width Soft Lilac Mist trust banner)
- * 3. BrandIntroduction (Split about story: Left image / Right narrative + CTA)
+ * 3. BestsellersSection (3 Product cards grid: Single, Trio Saver, Luxury Gift Box)
  * 4. WhyChooseSection (5 Benefits cards grid + natural ingredients callout)
- * 5. BestsellersSection (3 Product cards grid: Single, Trio Saver, Luxury Gift Box)
- * 6. IngredientsShowcase (Glassmorphism 4-ingredient showcase)
+ * 5. IngredientsShowcase (Glassmorphism 4-ingredient showcase)
+ * 6. BrandIntroduction (Split about story: Left image / Right narrative + CTA)
  * 7. TestimonialsSection (Loved By Our Customers review cards)
  */
 export default function Home() {
@@ -80,17 +80,17 @@ export default function Home() {
       {/* 2. Trust Badges Banner */}
       <TrustBadges />
 
-      {/* 3. Brand Introduction Section */}
-      <DynamicBrandIntroduction />
+      {/* 3. Bestsellers & Pack Savers Section */}
+      <DynamicBestsellersSection />
 
       {/* 4. Why Choose Jadui Jamun Section */}
       <DynamicWhyChooseSection />
 
-      {/* 5. Bestsellers & Pack Savers Section */}
-      <DynamicBestsellersSection />
-
-      {/* 6. Ingredients Showcase Section */}
+      {/* 5. Ingredients Showcase Section */}
       <DynamicIngredientsShowcase />
+
+      {/* 6. Brand Introduction Section */}
+      <DynamicBrandIntroduction />
 
       {/* 7. Customer Testimonials Section */}
       <DynamicTestimonialsSection />

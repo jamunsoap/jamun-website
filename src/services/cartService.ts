@@ -1,7 +1,7 @@
 import { CartItem, CartSummary } from "@/types/cart";
 import { fetchApi } from "./apiClient";
 
-export const FREE_SHIPPING_THRESHOLD = 499;
+export const FREE_SHIPPING_THRESHOLD = 449;
 export const STANDARD_SHIPPING_FEE = 49;
 
 export const cartService = {

@@ -53,17 +53,17 @@ export default function ProductPage() {
   return (
     <main className="min-h-screen bg-[var(--silk-cream-canvas)] pb-24 md:pb-0">
       {/* Container spacing based on spec */}
-      <div className="mx-auto max-w-[1440px] px-5 xl:px-[80px] 2xl:px-[100px] min-[1920px]:px-[140px] pt-8 md:pt-12">
+      <div className="mx-auto max-w-[1440px] px-5 xl:px-[80px] 2xl:px-[100px] min-[1920px]:px-[140px] pt-[40px]">
         
         {/* Main Product Area (Hero Layout) */}
         <section className="flex flex-col md:flex-row gap-8 lg:gap-12 relative mb-[80px] items-start">
-          {/* Left Side: Sticky Product Gallery (55% width on desktop) */}
-          <div className="w-full md:w-[55%] md:sticky md:top-[120px] self-start">
+          {/* Left Side: Product Gallery (47% width on desktop) */}
+          <div className="w-full md:w-[47%] self-start">
             <ProductGallery />
           </div>
           
-          {/* Right Side: Scrollable Product Information (45% width on desktop) */}
-          <div className="w-full md:w-[45%]">
+          {/* Right Side: Scrollable Product Information (53% width on desktop) */}
+          <div className="w-full md:w-[53%]">
             <ProductInformation />
           </div>
         </section>

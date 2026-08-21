@@ -7,7 +7,7 @@ const badges = [
   { icon: "🔬", title: "Dermatologically Tested" },
   { icon: "🫧", title: "Cold-Pressed Jamun" },
   { icon: "🐰", title: "Cruelty-Free & Vegan" },
-  { icon: "📦", title: "Free Shipping Over ₹499" },
+  { icon: "📦", title: "Free Shipping Over ₹449" },
 ];
 
 export const TrustBadges: React.FC = () => {

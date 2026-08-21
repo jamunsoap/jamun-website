@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-3 sm:top-4 z-50 w-full transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 pt-3 sm:pt-4">
       <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6">
         <div
           className={`w-full h-[66px] sm:h-[70px] px-5 sm:px-8 rounded-full border transition-all duration-500 flex items-center justify-between ${

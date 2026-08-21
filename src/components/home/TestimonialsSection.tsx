@@ -122,7 +122,7 @@ export const TestimonialsSection: React.FC = () => {
               </div>
 
               {/* Review Text: Standardized to font-sans italic text-sm */}
-              <p className="text-[var(--jamun-midnight)] text-sm italic font-sans leading-relaxed mb-6">
+              <p className="text-[var(--jamun-midnight)] text-sm italic font-sans leading-relaxed mb-6 line-clamp-4">
                 &ldquo;{item.review}&rdquo;
               </p>
             </div>

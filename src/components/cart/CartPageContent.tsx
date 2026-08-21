@@ -16,7 +16,7 @@ export const CartPageContent: React.FC = () => {
     removeFromCart,
   } = useCartContext();
 
-  const freeShippingThreshold = 499;
+  const freeShippingThreshold = 449;
   const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - cartSummary.subtotal);
   const freeShippingProgress = Math.min(100, (cartSummary.subtotal / freeShippingThreshold) * 100);
   const totalItemCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);

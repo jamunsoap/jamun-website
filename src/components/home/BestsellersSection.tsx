@@ -20,38 +20,38 @@ export const BestsellersSection: React.FC = () => {
       id: "pack-1",
       title: "Jadui Jamun Soap",
       subtitle: "Single Botanical Bar (100g)",
-      price: 299,
-      originalPrice: 399,
-      discount: "Save 25%",
+      price: 199,
+      originalPrice: 249,
+      discount: "Save 20%",
       badge: "The Starter Bar",
       image: IMAGE_ASSETS.productSingleBar.src,
       quantity: 1,
-      packOption: jaduiJamunSoap.packOptions[0],
+      packOption: jaduiJamunSoap.packOptions[0], // Pack of 1
     },
     {
       id: "pack-3",
       title: "Jadui Jamun Soap",
-      subtitle: "Trio Saver Ritual (3 x 100g)",
-      price: 849,
-      originalPrice: 1197,
-      discount: "Save 29%",
-      badge: "⭐ Most Beloved Ritual",
-      image: IMAGE_ASSETS.productTrioPack.src,
+      subtitle: "Trio Ritual Pack (3 x 100g)",
+      price: 449,
+      originalPrice: 747,
+      discount: "Save 40%",
+      badge: "🔥 BEST VALUE",
+      image: IMAGE_ASSETS.productGiftBox.src,
       quantity: 1,
-      packOption: jaduiJamunSoap.packOptions[1],
+      packOption: jaduiJamunSoap.packOptions[2], // Pack of 3
       isFeatured: true,
     },
     {
-      id: "pack-5",
+      id: "pack-2",
       title: "Jadui Jamun Soap",
-      subtitle: "Luxury Family Vault (5 x 100g)",
-      price: 1399,
-      originalPrice: 1995,
+      subtitle: "Duo Saver Ritual (2 x 100g)",
+      price: 349,
+      originalPrice: 498,
       discount: "Save 30%",
-      badge: "🎁 Best Value Vault",
-      image: IMAGE_ASSETS.productGiftBox.src,
+      badge: "⭐ Duo Saver Pack",
+      image: IMAGE_ASSETS.productTrioPack.src,
       quantity: 1,
-      packOption: jaduiJamunSoap.packOptions[2],
+      packOption: jaduiJamunSoap.packOptions[1], // Pack of 2
     },
   ];
 
@@ -118,9 +118,9 @@ export const BestsellersSection: React.FC = () => {
               {/* Product Metadata & Actions */}
               <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6 text-left">
                 <div>
-                  <div className="flex items-center gap-1 text-amber-500 text-xs mb-1.5">
+                  <div className="flex items-center gap-1 text-amber-500 text-base mb-1.5">
                     <span>★★★★★</span>
-                    <span className="text-[11px] text-[var(--muted-slate-purple)] font-semibold ml-1 font-sans">
+                    <span className="text-xs text-[var(--muted-slate-purple)] font-semibold ml-1 font-sans">
                       (4.9)
                     </span>
                   </div>
@@ -136,13 +136,13 @@ export const BestsellersSection: React.FC = () => {
 
                   {/* Price & Savings Pill */}
                   <div className="flex items-baseline gap-2.5 mt-4 pt-3 border-t border-[#E8E1D7]">
-                    <span className="text-2xl font-serif font-bold text-[var(--jamun-royal)]">
+                    <span className="text-3xl font-sans font-extrabold text-[var(--jamun-royal)]">
                       ₹{item.price}
                     </span>
-                    <span className="text-xs text-[var(--muted-slate-purple)] line-through">
+                    <span className="text-sm text-[var(--muted-slate-purple)] line-through">
                       ₹{item.originalPrice}
                     </span>
-                    <span className="text-[10px] font-bold text-[var(--botanical-leaf-green)] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span className="text-[12px] font-bold text-[var(--botanical-leaf-green)] bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                       {item.discount}
                     </span>
                   </div>
@@ -154,7 +154,7 @@ export const BestsellersSection: React.FC = () => {
                     onClick={() => handleBuyNow(item)}
                     className="w-full h-11 rounded-full bg-[var(--jamun-royal)] text-[#FAF8F5] text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:bg-[var(--deep-plum)] hover:shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <span>Instant Checkout</span>
+                    <span>Buy Now</span>
                     <span>→</span>
                   </button>
 
@@ -162,7 +162,7 @@ export const BestsellersSection: React.FC = () => {
                     onClick={() => handleAddToCart(item)}
                     className="w-full h-10 rounded-full border border-[#E8E1D7] bg-white hover:bg-[#FAF8F5] text-[var(--jamun-royal)] text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 hover:border-[var(--jamun-royal)] cursor-pointer"
                   >
-                    Add To Bag
+                    Add To Cart
                   </button>
                 </div>
               </div>

@@ -19,7 +19,7 @@ export default function TrustBenefits() {
             Free Delivery
           </span>
           <span className="block text-[12px] sm:text-[13px] text-[var(--muted-slate-purple)] font-sans mt-1 font-semibold">
-            On Orders ₹499+
+            On Orders ₹449+
           </span>
         </div>
         <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E1D7] flex flex-col items-center justify-center shadow-2xs hover:shadow-xs transition-shadow duration-300">

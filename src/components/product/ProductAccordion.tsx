@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { SectionHeader } from '@/components/layout';
 
 export default function ProductAccordion() {
-  const [openSection, setOpenSection] = useState<string | null>('shipping');
+  const [openSection, setOpenSection] = useState<string | null>(null);
 
   const toggleSection = (id: string) => {
     setOpenSection(openSection === id ? null : id);
@@ -13,32 +13,61 @@ export default function ProductAccordion() {
     {
       id: 'ingredients',
       title: 'Ingredients List',
-      content: 'Cold-pressed Jamun (Black Plum) extract, Mysore Sandalwood Oil, Pure Goat Milk, Fine Rice Powder (for gentle exfoliation), Glycerin, and Coconut Oil base.'
+      content: [
+        'Real Jamun (Black Plum) extract: Cleans oily skin and prevents pimples.',
+        'Pure Mysore Sandalwood Oil: Gives a calming natural scent.',
+        'Nourishing Goat Milk: Keeps your skin baby-soft.',
+        'Fine Rice Powder: Gently scrubs away dead skin.',
+        'Natural Coconut Oil & Glycerin: Creates a healthy, moisturizing soap base.',
+        '100% safe: No harsh chemicals, no parabens, and no sulfates.'
+      ]
     },
     {
       id: 'benefits',
-      title: 'Benefits',
-      content: 'Deeply cleanses pores, naturally reduces tan and pigmentation, keeps skin moisturized without stripping natural oils, and leaves a lasting refreshing fragrance.'
+      title: 'Skin Benefits',
+      content: [
+        'Deep cleans your pores to clear out dirt and excess oil.',
+        'Helps naturally fade sun tan and uneven skin tone over time.',
+        'Keeps your skin hydrated and smooth (never feels dry or tight after a shower).',
+        'Leaves a relaxing, natural woody scent that stays with you all day.'
+      ]
     },
     {
       id: 'how-to-use',
       title: 'How To Use',
-      content: 'Wet your face and body. Lather the Jadui Jamun Soap between your hands and gently massage onto skin in circular motions. Rinse thoroughly with water and pat dry.'
+      content: [
+        'Wet your face or body with clean water.',
+        'Rub the soap bar between your wet hands to build up a rich, creamy lather.',
+        'Massage this lather gently onto your skin in smooth, circular motions.',
+        'Rinse off thoroughly with fresh water and pat dry with a soft towel.'
+      ]
     },
     {
       id: 'storage',
       title: 'Storage Instructions',
-      content: 'Store the soap in a cool, dry place away from direct sunlight. Always use a well-draining soap dish to prevent the soap from melting away and to extend its lifespan.'
+      content: [
+        'Always place the soap bar on a dish that drains water fully.',
+        'Store it away from direct shower spray when you are not using it.',
+        'Keeping the soap dry between uses makes it last twice as long.'
+      ]
     },
     {
       id: 'shipping',
       title: 'Shipping Information',
-      content: 'Orders are processed within 24 hours. Standard delivery takes 3-5 business days across India. Free shipping is available for all prepaid orders above ₹499.'
+      content: [
+        'Fast Dispatch: We pack and ship all orders within 24 hours.',
+        'Delivery Time: Standard delivery takes 3 to 5 business days across India.',
+        'Free Shipping: 100% FREE on all orders above ₹449.',
+        'Easy Tracking: You will get a live tracking link via SMS/WhatsApp.'
+      ]
     },
     {
       id: 'returns',
       title: 'Return Policy',
-      content: 'Returns are only accepted if the product is received damaged or mismatched. Otherwise, due to hygiene standards, we do not accept returns. Please contact us within 48 hours of delivery with photos for support.'
+      content: [
+        'Damaged or Wrong Items: Contact us within 48 hours with a photo for a free replacement.',
+        'Hygiene Standard: Because it is a personal care product, we cannot accept returns on soaps that have already been opened.'
+      ]
     }
   ];
 
@@ -59,7 +88,7 @@ export default function ProductAccordion() {
           {col1.map((item) => (
             <div 
               key={item.id} 
-              className="border border-[var(--jamun-lilac)] rounded-[16px] overflow-hidden bg-white transition-all duration-300"
+              className="border border-[var(--jamun-lilac)] rounded-[16px] overflow-hidden bg-white transition-all duration-300 shadow-3xs"
             >
               <button
                 onClick={() => toggleSection(item.id)}
@@ -72,11 +101,15 @@ export default function ProductAccordion() {
               </button>
               <div 
                 className={`overflow-hidden transition-all duration-300 ${
-                  openSection === item.id ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'
+                  openSection === item.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
-                <div className="p-5 pt-0 text-[var(--muted-slate-purple)] text-sm leading-relaxed">
-                  {item.content}
+                <div className="p-6 pt-0 text-[var(--muted-slate-purple)] text-sm leading-relaxed font-sans font-medium">
+                  <ul className="list-disc pl-4 space-y-1.5">
+                    {item.content.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
@@ -88,7 +121,7 @@ export default function ProductAccordion() {
           {col2.map((item) => (
             <div 
               key={item.id} 
-              className="border border-[var(--jamun-lilac)] rounded-[16px] overflow-hidden bg-white transition-all duration-300"
+              className="border border-[var(--jamun-lilac)] rounded-[16px] overflow-hidden bg-white transition-all duration-300 shadow-3xs"
             >
               <button
                 onClick={() => toggleSection(item.id)}
@@ -101,11 +134,15 @@ export default function ProductAccordion() {
               </button>
               <div 
                 className={`overflow-hidden transition-all duration-300 ${
-                  openSection === item.id ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'
+                  openSection === item.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
-                <div className="p-5 pt-0 text-[var(--muted-slate-purple)] text-sm leading-relaxed">
-                  {item.content}
+                <div className="p-6 pt-0 text-[var(--muted-slate-purple)] text-sm leading-relaxed font-sans font-medium">
+                  <ul className="list-disc pl-4 space-y-1.5">
+                    {item.content.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
