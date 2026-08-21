@@ -96,7 +96,7 @@ function mapBackendOrder(backendOrder: any): Order {
 
   let frontendStatus: Order["orderStatus"] = "PLACED";
   const rawStatus = String(status.current).toLowerCase();
-  if (rawStatus === "confirmed" || rawStatus === "placed") {
+  if (rawStatus === "confirmed" || rawStatus === "placed" || rawStatus === "pending" || rawStatus === "packed") {
     frontendStatus = "PLACED";
   } else if (rawStatus === "dispatched" || rawStatus === "shipped") {
     frontendStatus = "DISPATCHED";
@@ -106,6 +106,8 @@ function mapBackendOrder(backendOrder: any): Order {
     frontendStatus = "OUT_FOR_DELIVERY";
   } else if (rawStatus === "delivered") {
     frontendStatus = "DELIVERED";
+  } else if (rawStatus === "cancelled") {
+    frontendStatus = "CANCELLED";
   }
 
   return {
@@ -147,9 +149,10 @@ export const orderService = {
       payment_method: payload.paymentMethod,
       items: payload.items.map((item) => {
         let backendProductId = 1;
-        if (item.selectedPack.id === "pack-2") {
+        const packId = String(item.selectedPack.id);
+        if (packId === "pack-2" || packId === "pack_2" || packId === "2") {
           backendProductId = 2;
-        } else if (item.selectedPack.id === "pack-3") {
+        } else if (packId === "pack-3" || packId === "pack_3" || packId === "3") {
           backendProductId = 3;
         }
         return {

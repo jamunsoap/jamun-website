@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   images: {
     // Enable AVIF and WebP for up to 50% smaller file sizes & faster loading
     formats: ["image/avif", "image/webp"],
+    // Allowed image quality levels
+    qualities: [75, 90],
     // Caching images on CDN / browser for 1 year (31536000 seconds)
     minimumCacheTTL: 31536000,
     // Device screens breakpoint widths for automatic responsive srcset generation

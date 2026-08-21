@@ -24,6 +24,7 @@ export const Footer: React.FC = () => {
                   src={IMAGE_ASSETS.brandLogo.src}
                   alt={IMAGE_ASSETS.brandLogo.alt}
                   fill
+                  sizes="40px"
                   className="object-contain p-1"
                 />
               </div>

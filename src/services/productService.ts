@@ -23,28 +23,30 @@ export const MOCK_JAMUN_PRODUCT: Product = {
   packOptions: [
     {
       id: "pack-1",
-      name: "1 Bar",
+      name: "Pack of 1",
       quantity: 1,
-      price: 299,
-      originalPrice: 399,
-      discountPercentage: 25,
+      price: 199,
+      originalPrice: 249,
+      discountPercentage: 20,
+      isPopular: false,
+    },
+    {
+      id: "pack-2",
+      name: "Pack of 2",
+      quantity: 2,
+      price: 349,
+      originalPrice: 498,
+      discountPercentage: 30,
       isPopular: true,
     },
     {
       id: "pack-3",
       name: "Pack of 3",
       quantity: 3,
-      price: 849,
-      originalPrice: 1197,
-      discountPercentage: 29,
-    },
-    {
-      id: "pack-5",
-      name: "Pack of 5",
-      quantity: 5,
-      price: 1399,
-      originalPrice: 1995,
-      discountPercentage: 30,
+      price: 449,
+      originalPrice: 747,
+      discountPercentage: 40,
+      isPopular: true,
     },
   ],
   ingredients: [
@@ -127,32 +129,34 @@ function mapBackendProduct(backendProduct: any): Product {
   const packOptions = [
     {
       id: "pack-1",
-      name: "1 Bar",
+      name: "Pack of 1",
       quantity: 1,
       price: price,
       originalPrice: originalPrice,
       discountPercentage: discountPercent,
+      isPopular: false,
+    },
+    {
+      id: "pack-2",
+      name: "Pack of 2",
+      quantity: 2,
+      price: Math.round(price * 2 * 0.88), // 12% extra discount for duo (e.g. 199 * 2 * 0.88 = 350)
+      originalPrice: originalPrice * 2,
+      discountPercentage: Math.round(
+        ((originalPrice * 2 - Math.round(price * 2 * 0.88)) / (originalPrice * 2)) * 100
+      ),
       isPopular: true,
     },
     {
       id: "pack-3",
       name: "Pack of 3",
       quantity: 3,
-      price: Math.round(price * 3 * 0.95), // 5% extra discount for trio
+      price: Math.round(price * 3 * 0.75), // 25% extra discount for trio (e.g. 199 * 3 * 0.75 = 448 ~ 449)
       originalPrice: originalPrice * 3,
       discountPercentage: Math.round(
-        ((originalPrice * 3 - Math.round(price * 3 * 0.95)) / (originalPrice * 3)) * 100
+        ((originalPrice * 3 - Math.round(price * 3 * 0.75)) / (originalPrice * 3)) * 100
       ),
-    },
-    {
-      id: "pack-5",
-      name: "Pack of 5",
-      quantity: 5,
-      price: Math.round(price * 5 * 0.9), // 10% extra discount for bulk
-      originalPrice: originalPrice * 5,
-      discountPercentage: Math.round(
-        ((originalPrice * 5 - Math.round(price * 5 * 0.9)) / (originalPrice * 5)) * 100
-      ),
+      isPopular: true,
     },
   ];
 

@@ -11,7 +11,7 @@ export interface ShippingAddress {
   pincode: string;
 }
 
-export type PaymentMethod = "UPI" | "CARD" | "COD";
+export type PaymentMethod = "UPI" | "CARD" | "COD" | "Razorpay";
 
 export interface TrackingStep {
   title: string;
@@ -28,7 +28,7 @@ export interface Order {
   shippingAddress: ShippingAddress;
   paymentMethod: PaymentMethod;
   paymentStatus: "PENDING" | "PAID" | "FAILED" | "COD_CONFIRMED";
-  orderStatus: "PLACED" | "DISPATCHED" | "IN_TRANSIT" | "OUT_FOR_DELIVERY" | "DELIVERED";
+  orderStatus: "PLACED" | "DISPATCHED" | "IN_TRANSIT" | "OUT_FOR_DELIVERY" | "DELIVERED" | "CANCELLED";
   subtotal: number;
   discount: number;
   shippingFee: number;

@@ -18,6 +18,7 @@ export default function OrderStatusCard({ order }: OrderStatusCardProps) {
       case "IN_TRANSIT": return "In Transit";
       case "OUT_FOR_DELIVERY": return "Out for Delivery";
       case "DELIVERED": return "Delivered Successfully";
+      case "CANCELLED": return "Cancelled";
       default: return status;
     }
   };
@@ -33,7 +34,11 @@ export default function OrderStatusCard({ order }: OrderStatusCardProps) {
             Placed on {order.date}
           </p>
         </div>
-        <span className="badge-jamun bg-[var(--soft-lilac-mist)] text-[var(--jamun-royal)] border-[var(--jamun-lilac)]/30 font-bold text-xs px-3 py-1 rounded-full border">
+        <span className={`badge-jamun font-bold text-xs px-3 py-1 rounded-full border ${
+          order.orderStatus === "CANCELLED"
+            ? "bg-red-50 text-red-700 border-red-200"
+            : "bg-[var(--soft-lilac-mist)] text-[var(--jamun-royal)] border-[var(--jamun-lilac)]/30"
+        }`}>
           {getStatusLabel(order.orderStatus)}
         </span>
       </div>

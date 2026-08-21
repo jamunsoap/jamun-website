@@ -78,6 +78,7 @@ export const Navbar: React.FC = () => {
               src={IMAGE_ASSETS.brandLogo.src}
               alt={IMAGE_ASSETS.brandLogo.alt}
               fill
+              sizes="(max-width: 640px) 36px, 40px"
               className="object-contain"
             />
           </div>

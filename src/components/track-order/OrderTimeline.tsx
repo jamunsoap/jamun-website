@@ -15,9 +15,23 @@ export default function OrderTimeline({ orderStatus }: OrderTimelineProps) {
     IN_TRANSIT: 1, // Treat In Transit same as Dispatched for the 4 key steps
     OUT_FOR_DELIVERY: 2,
     DELIVERED: 3,
+    CANCELLED: -1,
   };
 
   const currentLevel = statusLevels[orderStatus] ?? 0;
+
+  if (orderStatus === "CANCELLED") {
+    return (
+      <div className="w-full border border-red-200 rounded-2xl bg-red-50/50 p-5 md:p-6 shadow-xs flex flex-col gap-3">
+        <h4 className="font-serif font-bold text-sm text-red-900 border-b border-red-200 pb-2">
+          Order Cancelled
+        </h4>
+        <p className="text-xs text-red-700 font-medium">
+          This order has been cancelled and is no longer being processed. If you have any questions or require a refund, please contact support.
+        </p>
+      </div>
+    );
+  }
 
   const steps = [
     {
