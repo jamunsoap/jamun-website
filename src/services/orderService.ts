@@ -145,10 +145,18 @@ export const orderService = {
       pincode: payload.shippingAddress.pincode,
       country: "India",
       payment_method: payload.paymentMethod,
-      items: payload.items.map((item) => ({
-        product_id: item.product.id === "prod-jamun-01" ? 1 : (Number(item.product.id) || 1),
-        quantity: item.quantity,
-      })),
+      items: payload.items.map((item) => {
+        let backendProductId = 1;
+        if (item.selectedPack.id === "pack-2") {
+          backendProductId = 2;
+        } else if (item.selectedPack.id === "pack-3") {
+          backendProductId = 3;
+        }
+        return {
+          product_id: backendProductId,
+          quantity: item.quantity,
+        };
+      }),
     };
 
     const res = await fetchApi<{ success: boolean; message: string; order: any }>("/orders", {

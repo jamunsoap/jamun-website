@@ -107,6 +107,7 @@
    ========================================================================== */
 html {
   -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
 /* Hide scrollbars for chrome/safari/firefox but preserve functionality */

@@ -2,11 +2,10 @@
 import React, { useState, useEffect } from 'react';
 import { useCart } from '@/hooks/useCart';
 import { useRouter } from 'next/navigation';
-import { jaduiJamunSoap } from '@/data/product';
 
 export default function MobileStickyCTA() {
   const [isVisible, setIsVisible] = useState(false);
-  const { addToCart, openCheckout } = useCart();
+  const { product, addToCart, openCartDrawer } = useCart();
   const router = useRouter();
 
   useEffect(() => {
@@ -25,9 +24,9 @@ export default function MobileStickyCTA() {
 
   const handleBuyNow = () => {
     // Default to the first pack (1 Bar)
-    const selectedPack = jaduiJamunSoap.packOptions[0];
-    addToCart(jaduiJamunSoap, selectedPack, 1);
-    openCheckout();
+    const selectedPack = product.packOptions[0];
+    addToCart(product, selectedPack, 1);
+    openCartDrawer();
   };
 
   if (!isVisible) return null;
@@ -37,7 +36,7 @@ export default function MobileStickyCTA() {
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-col">
           <span className="font-serif font-semibold text-[var(--jamun-midnight)]">Jadui Jamun Soap</span>
-          <span className="text-[var(--jamun-royal)] font-bold">₹299</span>
+          <span className="text-[var(--jamun-royal)] font-bold">₹{product.packOptions[0].price}</span>
         </div>
         <button 
           onClick={handleBuyNow}

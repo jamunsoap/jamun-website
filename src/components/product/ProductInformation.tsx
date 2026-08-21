@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useCart } from "@/hooks/useCart";
-import { jaduiJamunSoap } from "@/data/product";
-
-
 
 export default function ProductInformation() {
-  const [selectedPack, setSelectedPack] = useState(jaduiJamunSoap.packOptions[0]);
+  const { product, addToCart, openCartDrawer } = useCart();
+  const [selectedPack, setSelectedPack] = useState(product.packOptions[0]);
   const [quantity, setQuantity] = useState(1);
   const [priceKey, setPriceKey] = useState(0);
+
+  // Sync selected pack when product options change (e.g. after sync with backend)
+  useEffect(() => {
+    const matchingPack = product.packOptions.find(p => p.id === selectedPack.id) || product.packOptions[0];
+    setSelectedPack(matchingPack);
+  }, [product]);
 
   const handlePackChange = (pack: typeof selectedPack) => {
     setSelectedPack(pack);
@@ -23,8 +27,6 @@ export default function ProductInformation() {
     }
   };
 
-  const { addToCart, openCartDrawer, openCheckout } = useCart();
-
   const currentPrice = selectedPack.price * quantity;
   const originalPrice = selectedPack.originalPrice * quantity;
   const discountPercent = Math.round(
@@ -32,13 +34,13 @@ export default function ProductInformation() {
   );
 
   const handleAddToCart = () => {
-    addToCart(jaduiJamunSoap, selectedPack, quantity);
+    addToCart(product, selectedPack, quantity);
     openCartDrawer();
   };
 
   const handleBuyNow = () => {
-    addToCart(jaduiJamunSoap, selectedPack, quantity);
-    openCheckout();
+    addToCart(product, selectedPack, quantity);
+    openCartDrawer();
   };
 
   return (
@@ -97,7 +99,7 @@ export default function ProductInformation() {
         </p>
 
         <div className="flex flex-col gap-2.5 max-w-[480px] w-full">
-          {jaduiJamunSoap.packOptions.map((pack) => {
+          {product.packOptions.map((pack) => {
             const savings   = Math.round(((pack.originalPrice - pack.price) / pack.originalPrice) * 100);
             const perSoap   = Math.round(pack.price / pack.quantity);
             const isSelected = selectedPack.id === pack.id;

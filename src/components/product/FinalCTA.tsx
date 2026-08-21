@@ -2,18 +2,17 @@
 import React from 'react';
 import { useCart } from '@/hooks/useCart';
 import { useRouter } from 'next/navigation';
-import { jaduiJamunSoap } from '@/data/product';
 
 import { Button } from '@/components/ui/Button';
 
 export default function FinalCTA() {
-  const { addToCart } = useCart();
+  const { product, addToCart, openCartDrawer } = useCart();
   const router = useRouter();
 
   const handleBuyNow = () => {
     // Default to first variant
-    addToCart(jaduiJamunSoap, jaduiJamunSoap.packOptions[0], 1);
-    router.push('/checkout');
+    addToCart(product, product.packOptions[0], 1);
+    openCartDrawer();
   };
 
   return (

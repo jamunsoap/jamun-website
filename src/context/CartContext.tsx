@@ -4,10 +4,13 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { CartItem, CartSummary } from "@/types/cart";
 import { PackOption, Product } from "@/types/product";
 import { cartService } from "@/services/cartService";
+import { fetchApi } from "@/services/apiClient";
+import { jaduiJamunSoap } from "@/data/product";
 
 interface CartContextType {
   cartItems: CartItem[];
   cartSummary: CartSummary;
+  product: Product;
   isCartDrawerOpen: boolean;
   isCheckoutOpen: boolean;
   toastMessage: string | null;
@@ -28,6 +31,7 @@ const LOCAL_STORAGE_KEY = "jamun_soap_cart_v1";
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [product, setProduct] = useState<Product>(jaduiJamunSoap);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -42,6 +46,68 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch (e) {
       console.error("Failed to parse cart from localStorage", e);
     }
+  }, []);
+
+  // Sync prices with backend on mount
+  useEffect(() => {
+    const syncPrices = async () => {
+      try {
+        const res = await fetchApi<any>("/products");
+        if (res.success && res.data) {
+          const productsArray = Array.isArray(res.data) ? res.data : (res.data.data || []);
+          const updatedProduct = {
+            ...jaduiJamunSoap,
+            packOptions: jaduiJamunSoap.packOptions.map(pack => ({ ...pack }))
+          };
+          
+          productsArray.forEach((backendProduct: any) => {
+            const id = Number(backendProduct.id);
+            const price = Number(backendProduct.discount_price || backendProduct.price);
+            const originalPrice = Number(backendProduct.price);
+            const discountPercentage = originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+            
+            if (id === 1) {
+              updatedProduct.packOptions[0].price = price;
+              updatedProduct.packOptions[0].originalPrice = originalPrice;
+              updatedProduct.packOptions[0].discountPercentage = discountPercentage;
+            } else if (id === 2) {
+              updatedProduct.packOptions[1].price = price;
+              updatedProduct.packOptions[1].originalPrice = originalPrice;
+              updatedProduct.packOptions[1].discountPercentage = discountPercentage;
+            } else if (id === 3) {
+              updatedProduct.packOptions[2].price = price;
+              updatedProduct.packOptions[2].originalPrice = originalPrice;
+              updatedProduct.packOptions[2].discountPercentage = discountPercentage;
+            }
+          });
+          
+          setProduct(updatedProduct);
+
+          // Update existing cart items with new prices
+          setCartItems((prevItems) => {
+            return prevItems.map((item) => {
+              const matchingPack = updatedProduct.packOptions.find(p => p.id === item.selectedPack.id);
+              if (matchingPack) {
+                return {
+                  ...item,
+                  product: updatedProduct,
+                  selectedPack: {
+                    ...item.selectedPack,
+                    price: matchingPack.price,
+                    originalPrice: matchingPack.originalPrice,
+                    discountPercentage: matchingPack.discountPercentage
+                  }
+                };
+              }
+              return item;
+            });
+          });
+        }
+      } catch (err) {
+        console.error("Failed to sync prices with backend", err);
+      }
+    };
+    syncPrices();
   }, []);
 
   // Save cart changes
@@ -122,6 +188,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         cartItems,
         cartSummary,
+        product,
         isCartDrawerOpen,
         isCheckoutOpen,
         toastMessage,

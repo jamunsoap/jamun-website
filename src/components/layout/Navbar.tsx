@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
         }`}
       >
         {/* 1. BRAND LOGOTYPE (Left) */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
             <OptimizedImage
               src={IMAGE_ASSETS.brandLogo.src}
@@ -81,14 +81,9 @@ export const Navbar: React.FC = () => {
               className="object-contain"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-serif font-semibold text-lg sm:text-xl tracking-[-0.02em] text-[var(--jamun-royal)] group-hover:text-[var(--jamun-berry)] transition-colors leading-tight">
-              Jadui Jamun
-            </span>
-            <span className="text-[9px] sm:text-[9.5px] uppercase font-bold tracking-[0.22em] text-[var(--muted-slate-purple)] -mt-0.5">
-              Botanical Apothecary
-            </span>
-          </div>
+          <span className="font-serif font-semibold text-lg sm:text-xl tracking-[-0.02em] text-[var(--jamun-royal)] group-hover:text-[var(--jamun-berry)] transition-colors leading-none">
+            Jadui Jamun
+          </span>
         </Link>
 
         {/* 2. CENTER NAV LINKS (Desktop) */}

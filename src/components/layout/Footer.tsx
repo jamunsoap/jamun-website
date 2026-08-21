@@ -16,8 +16,8 @@ export const Footer: React.FC = () => {
         {/* 4 BALANCED SECTIONS WITH EXACT EQUAL VISUAL GAP SPACING (JUSTIFY-BETWEEN) */}
         <div className="flex flex-col sm:flex-row flex-wrap lg:flex-nowrap justify-between items-start gap-10 lg:gap-12 pb-14 w-full">
           
-          {/* 1. SECTION 1: LOGO & BRAND QUOTE */}
-          <div className="flex flex-col gap-4 max-w-[260px] shrink-0">
+          {/* 1. SECTION 1: LOGO & 4-LINE BRAND DESCRIPTION */}
+          <div className="flex flex-col gap-4 max-w-[280px] shrink-0">
             <Link href="/" className="flex items-center gap-3 group w-fit">
               <div className="relative w-10 h-10 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105 flex items-center justify-center bg-white">
                 <OptimizedImage
@@ -27,25 +27,20 @@ export const Footer: React.FC = () => {
                   className="object-contain p-1"
                 />
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif font-semibold text-2xl tracking-tight text-[#FAF8F5]">
-                  Jamun Soap
-                </span>
-                <span className="text-[9px] uppercase font-bold tracking-[0.22em] text-[#D8B0BA] -mt-0.5">
-                  Pure Antioxidant Care
-                </span>
-              </div>
+              <span className="font-serif font-semibold text-2xl tracking-tight text-[#FAF8F5]">
+                Jadui Jamun
+              </span>
             </Link>
 
-            {/* Quote (max 3 lines) */}
-            <p className="font-serif italic text-sm text-[#FAF8F5]/80 leading-snug line-clamp-3">
-              &ldquo;Pure botanical skincare crafted with traditional wisdom for a mindful daily ritual.&rdquo;
+            {/* Proper 4-line brand description */}
+            <p className="text-sm text-[#FAF8F5]/80 leading-relaxed font-sans font-medium">
+              Pure botanical antioxidant soap handcrafted with wild Jamun, Mysore Sandalwood, pure Goat Milk, and Rice. Naturally balances skin tone, clears pimples, and locks in moisture.
             </p>
           </div>
 
           {/* 2. SECTION 2: MENUS / QUICK NAVIGATION */}
           <div className="flex flex-col gap-4 min-w-[140px]">
-            <h4 className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#D8B0BA]">
+            <h4 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
               Navigation
             </h4>
             <ul className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium">
@@ -79,7 +74,7 @@ export const Footer: React.FC = () => {
 
           {/* 3. SECTION 3: LEGAL 4 LINKS */}
           <div className="flex flex-col gap-4 min-w-[150px]">
-            <h4 className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#D8B0BA]">
+            <h4 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
               Legal &amp; Policies
             </h4>
             <ul className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium">
@@ -108,11 +103,11 @@ export const Footer: React.FC = () => {
 
           {/* 4. SECTION 4: CONNECT WITH US */}
           <div className="flex flex-col gap-4 max-w-[280px]">
-            <h4 className="text-[11px] uppercase tracking-[0.22em] font-bold text-[#D8B0BA]">
+            <h4 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
               Connect With Us
             </h4>
             
-            <div className="flex flex-col gap-3 text-xs text-[#FAF8F5]/85">
+            <div className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium font-sans">
               {/* Email Row */}
               <a
                 href="mailto:support.jamunsoap@gmail.com"
@@ -124,7 +119,7 @@ export const Footer: React.FC = () => {
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </span>
-                <span className="font-sans break-all">support.jamunsoap@gmail.com</span>
+                <span className="break-all font-sans">support.jamunsoap@gmail.com</span>
               </a>
 
               {/* Mobile Phone Row */}
@@ -137,7 +132,7 @@ export const Footer: React.FC = () => {
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </span>
-                <span className="font-sans font-medium">+91 88497 64720</span>
+                <span className="font-sans">+91 88497 64720</span>
               </a>
             </div>
 
@@ -174,9 +169,20 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* 5. BOTTOM OF FOOTER: COPYRIGHT @ LINE ONLY (EQUAL TOP & BOTTOM GAP) */}
-        <div className="py-7 border-t border-[#FAF8F5]/10 flex items-center justify-center text-xs text-[#FAF8F5]/60 font-sans tracking-wide">
-          <p>© {new Date().getFullYear()} Jamun Soap. All rights reserved.</p>
+        {/* 5. BOTTOM OF FOOTER: COPYRIGHT & MADE BY PORTFOLIO CREDIT */}
+        <div className="py-7 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#FAF8F5]/60 font-sans tracking-wide">
+          <p>© {new Date().getFullYear()} Jadui Jamun. All rights reserved.</p>
+          <p className="flex items-center gap-1.5 text-[#FAF8F5]/60">
+            <span>Made by :</span>
+            <a
+              href="https://vijay-portfolio-website.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FAF8F5]/80 hover:text-white underline underline-offset-4 transition-colors"
+            >
+              vijay-katariya
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

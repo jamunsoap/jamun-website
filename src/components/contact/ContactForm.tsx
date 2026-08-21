@@ -6,6 +6,7 @@ import React, { useState } from "react";
 
 type FormState = {
   name: string;
+  email: string;
   phone: string;
   message: string;
 };
@@ -52,6 +53,11 @@ function validate(form: FormState): FieldError {
   const errors: FieldError = {};
   if (!form.name.trim()) {
     errors.name = "Full Name is required.";
+  }
+  if (!form.email.trim()) {
+    errors.email = "Email Address is required.";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+    errors.email = "Enter a valid email address.";
   }
   if (!form.phone.trim()) {
     errors.phone = "Mobile Number is required.";
@@ -197,6 +203,7 @@ function HelpSidebar() {
 export const ContactForm: React.FC = () => {
   const [form, setForm] = useState<FormState>({
     name: "",
+    email: "",
     phone: "",
     message: "",
   });
@@ -223,13 +230,39 @@ export const ContactForm: React.FC = () => {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "aa007e9e-8ab5-4509-8aca-6371a61356c7",
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          message: form.message,
+          subject: `New Contact Message from ${form.name} - Jadui Jamun`,
+          from_name: "Jadui Jamun Website",
+        }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        alert(result.message || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      console.error("Web3Forms submission error:", err);
+      alert("Network error. Please try again or contact us on WhatsApp.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
-    setForm({ name: "", phone: "", message: "" });
+    setForm({ name: "", email: "", phone: "", message: "" });
     setErrors({});
     setSubmitted(false);
   };
@@ -301,6 +334,25 @@ export const ContactForm: React.FC = () => {
                     />
                   </Field>
                 </div>
+
+                {/* Email Address */}
+                <Field
+                  label="Email Address"
+                  id="contact-email"
+                  error={errors.email}
+                  required
+                >
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    placeholder="e.g. rahul@example.com"
+                    value={form.email}
+                    onChange={handleChange}
+                    className={getInputClass("email")}
+                  />
+                </Field>
 
                 {/* Message — Full Width */}
                 <Field

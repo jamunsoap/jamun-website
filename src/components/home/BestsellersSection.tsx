@@ -6,13 +6,12 @@ import { useRouter } from "next/navigation";
 import { useCartContext } from "@/context/CartContext";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { IMAGE_ASSETS } from "@/lib/images";
-import { jaduiJamunSoap } from "@/data/product";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Section, SectionHeader } from "@/components/layout";
 
 export const BestsellersSection: React.FC = () => {
   const router = useRouter();
-  const { addToCart, openCartDrawer } = useCartContext();
+  const { product, addToCart, openCartDrawer } = useCartContext();
   const ref = useScrollReveal();
 
   const products = [
@@ -20,49 +19,49 @@ export const BestsellersSection: React.FC = () => {
       id: "pack-1",
       title: "Jadui Jamun Soap",
       subtitle: "Single Botanical Bar (100g)",
-      price: 199,
-      originalPrice: 249,
-      discount: "Save 20%",
+      price: product.packOptions[0].price,
+      originalPrice: product.packOptions[0].originalPrice,
+      discount: `Save ${product.packOptions[0].discountPercentage}%`,
       badge: "The Starter Bar",
       image: IMAGE_ASSETS.productSingleBar.src,
       quantity: 1,
-      packOption: jaduiJamunSoap.packOptions[0], // Pack of 1
+      packOption: product.packOptions[0], // Pack of 1
     },
     {
       id: "pack-3",
       title: "Jadui Jamun Soap",
       subtitle: "Trio Ritual Pack (3 x 100g)",
-      price: 449,
-      originalPrice: 747,
-      discount: "Save 40%",
+      price: product.packOptions[2].price,
+      originalPrice: product.packOptions[2].originalPrice,
+      discount: `Save ${product.packOptions[2].discountPercentage}%`,
       badge: "🔥 BEST VALUE",
       image: IMAGE_ASSETS.productGiftBox.src,
       quantity: 1,
-      packOption: jaduiJamunSoap.packOptions[2], // Pack of 3
+      packOption: product.packOptions[2], // Pack of 3
       isFeatured: true,
     },
     {
       id: "pack-2",
       title: "Jadui Jamun Soap",
       subtitle: "Duo Saver Ritual (2 x 100g)",
-      price: 349,
-      originalPrice: 498,
-      discount: "Save 30%",
+      price: product.packOptions[1].price,
+      originalPrice: product.packOptions[1].originalPrice,
+      discount: `Save ${product.packOptions[1].discountPercentage}%`,
       badge: "⭐ Duo Saver Pack",
       image: IMAGE_ASSETS.productTrioPack.src,
       quantity: 1,
-      packOption: jaduiJamunSoap.packOptions[1], // Pack of 2
+      packOption: product.packOptions[1], // Pack of 2
     },
   ];
 
   const handleAddToCart = (item: (typeof products)[0]) => {
-    addToCart(jaduiJamunSoap, item.packOption, 1);
+    addToCart(product, item.packOption, 1);
     openCartDrawer();
   };
 
   const handleBuyNow = (item: (typeof products)[0]) => {
-    addToCart(jaduiJamunSoap, item.packOption, 1);
-    router.push("/checkout");
+    addToCart(product, item.packOption, 1);
+    openCartDrawer();
   };
 
   return (
