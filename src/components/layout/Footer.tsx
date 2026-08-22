@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
             <div className="pt-2 flex items-center gap-3">
               {/* Instagram Icon Button */}
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/jamunsoap"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on Instagram"

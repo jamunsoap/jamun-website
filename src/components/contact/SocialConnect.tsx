@@ -16,7 +16,7 @@ const SocialConnect: React.FC = () => {
     {
       label: "WhatsApp",
       icon: "💬",
-      href: "https://wa.me/",
+      href: "https://wa.me/918849764720",
       subtext: "Chat with us",
     },
   ];
