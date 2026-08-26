@@ -21,8 +21,8 @@ export default function OrderSummaryCard({
   totalAmount,
 }: OrderSummaryCardProps) {
   return (
-    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-5 md:p-6 shadow-xs flex flex-col gap-4">
-      <h3 className="font-serif font-bold text-base text-[var(--jamun-royal)] border-b border-[var(--jamun-lilac)]/15 pb-2">
+    <div className="w-full h-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-5">
+      <h3 className="font-sans font-bold text-xs uppercase tracking-wider text-[var(--jamun-royal)] border-b border-[var(--jamun-lilac)]/10 pb-2.5">
         Order Summary
       </h3>
 
@@ -30,7 +30,7 @@ export default function OrderSummaryCard({
       <div className="flex flex-col gap-4">
         {items.map((item) => (
           <div key={item.id} className="flex items-center gap-4">
-            {/* Product image (80px width, aspect ratio 1.25 to fit product images exactly) */}
+            {/* Product image */}
             <div className="w-[80px] aspect-[1402/1122] rounded-xl overflow-hidden relative shrink-0 border border-[#D0B1D4]/25">
               <OptimizedImage
                 src={
@@ -49,7 +49,7 @@ export default function OrderSummaryCard({
 
             {/* Details */}
             <div className="flex-1">
-              <h4 className="font-serif font-bold text-sm text-[var(--jamun-midnight)]">
+              <h4 className="font-sans font-bold text-sm text-[var(--jamun-midnight)] leading-snug">
                 {item.product.title}
               </h4>
               <p className="text-xs text-[var(--muted-slate-purple)] font-medium mt-0.5">
@@ -61,17 +61,17 @@ export default function OrderSummaryCard({
             </div>
 
             {/* Line Price */}
-            <span className="text-sm font-bold text-[var(--jamun-royal)] shrink-0 font-serif">
+            <span className="text-sm font-extrabold text-[var(--jamun-royal)] shrink-0 font-sans">
               ₹{item.selectedPack.price * item.quantity}
             </span>
           </div>
         ))}
       </div>
 
-      <hr className="border-[var(--jamun-lilac)]/30 mt-2" />
+      <hr className="border-[var(--jamun-lilac)]/10 mt-1" />
 
       {/* Pricing Breakdown details */}
-      <div className="flex flex-col gap-2 text-xs text-[var(--muted-slate-purple)]">
+      <div className="flex flex-col gap-2.5 text-[13.5px] sm:text-sm text-[var(--muted-slate-purple)]">
         <div className="flex justify-between">
           <span>Subtotal</span>
           <span className="font-semibold text-[var(--jamun-midnight)]">₹{subtotal}</span>
@@ -90,9 +90,9 @@ export default function OrderSummaryCard({
         </div>
         
         {/* Total */}
-        <div className="flex justify-between text-base font-extrabold text-[var(--jamun-royal)] pt-3 border-t border-[var(--jamun-lilac)]/25 mt-2">
+        <div className="flex justify-between text-base font-extrabold text-[var(--jamun-royal)] pt-3 border-t border-[var(--jamun-lilac)]/15 mt-2.5">
           <span>Total Amount</span>
-          <span className="font-serif">₹{totalAmount}</span>
+          <span className="font-sans text-lg font-black">₹{totalAmount}</span>
         </div>
       </div>
     </div>

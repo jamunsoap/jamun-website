@@ -2,11 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "./Container";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { IMAGE_ASSETS } from "@/lib/images";
 
 export const Footer: React.FC = () => {
+  const pathname = usePathname();
+
   return (
     <footer className="relative bg-gradient-to-br from-[#330C59] via-[#200940] to-[#230740] text-[#FAF8F5] pt-10 overflow-hidden border-t border-[#E8E1D7]/15 selection:bg-[#702E96] selection:text-white">
       {/* Subtle Ambient Glow */}
@@ -18,7 +21,16 @@ export const Footer: React.FC = () => {
           
           {/* 1. SECTION 1: LOGO & 4-LINE BRAND DESCRIPTION */}
           <div className="flex flex-col gap-4 max-w-[280px] shrink-0">
-            <Link href="/" className="flex items-center gap-3 group w-fit">
+            <Link
+              href="/"
+              onClick={(e) => {
+                if (pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+              className="flex items-center gap-3 group w-fit"
+            >
               <div className="relative w-10 h-10 rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-105 flex items-center justify-center bg-white">
                 <OptimizedImage
                   src={IMAGE_ASSETS.brandLogo.src}
@@ -28,22 +40,22 @@ export const Footer: React.FC = () => {
                   className="object-contain p-1"
                 />
               </div>
-              <span className="font-serif font-semibold text-2xl tracking-tight text-[#FAF8F5]">
+              <span className="font-serif font-semibold text-lg sm:text-xl tracking-[-0.02em] text-[#FAF8F5] group-hover:text-[#D8B0BA] transition-colors leading-none">
                 Jadui Jamun
               </span>
             </Link>
 
             {/* Proper 4-line brand description */}
-            <p className="text-sm text-[#FAF8F5]/80 leading-relaxed font-sans font-medium">
+            <p className="text-[13px] text-[#FAF8F5]/80 leading-relaxed font-serif italic tracking-wide">
               Pure botanical antioxidant soap handcrafted with wild Jamun, Mysore Sandalwood, pure Goat Milk, and Rice. Naturally balances skin tone, clears pimples, and locks in moisture.
             </p>
           </div>
 
           {/* 2. SECTION 2: MENUS / QUICK NAVIGATION */}
           <div className="flex flex-col gap-4 min-w-[140px]">
-            <h4 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
+            <h3 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
               Navigation
-            </h4>
+            </h3>
             <ul className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium">
               <li>
                 <Link href="/" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
@@ -75,9 +87,9 @@ export const Footer: React.FC = () => {
 
           {/* 3. SECTION 3: LEGAL 4 LINKS */}
           <div className="flex flex-col gap-4 min-w-[150px]">
-            <h4 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
+            <h3 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
               Legal &amp; Policies
-            </h4>
+            </h3>
             <ul className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium">
               <li>
                 <Link href="/privacy-policy" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">
@@ -104,9 +116,9 @@ export const Footer: React.FC = () => {
 
           {/* 4. SECTION 4: CONNECT WITH US */}
           <div className="flex flex-col gap-4 max-w-[280px]">
-            <h4 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
+            <h3 className="text-[14px] uppercase tracking-[0.16em] font-serif font-bold text-[#D8B0BA]">
               Connect With Us
-            </h4>
+            </h3>
             
             <div className="flex flex-col gap-3 text-sm text-[#FAF8F5]/80 font-medium font-sans">
               {/* Email Row */}
@@ -141,7 +153,7 @@ export const Footer: React.FC = () => {
             <div className="pt-2 flex items-center gap-3">
               {/* Instagram Icon Button */}
               <a
-                href="https://instagram.com/jamunsoap"
+                href="https://instagram.com/jamunsoap.in"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on Instagram"

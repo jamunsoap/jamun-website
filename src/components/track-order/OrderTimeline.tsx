@@ -22,8 +22,8 @@ export default function OrderTimeline({ orderStatus }: OrderTimelineProps) {
 
   if (orderStatus === "CANCELLED") {
     return (
-      <div className="w-full border border-red-200 rounded-2xl bg-red-50/50 p-5 md:p-6 shadow-xs flex flex-col gap-3">
-        <h4 className="font-serif font-bold text-sm text-red-900 border-b border-red-200 pb-2">
+      <div className="w-full border border-red-200 rounded-2xl bg-red-50/50 p-6 shadow-sm flex flex-col gap-3">
+        <h4 className="font-sans font-bold text-sm text-red-900 border-b border-red-200 pb-2">
           Order Cancelled
         </h4>
         <p className="text-xs text-red-700 font-medium">
@@ -57,8 +57,8 @@ export default function OrderTimeline({ orderStatus }: OrderTimelineProps) {
   ];
 
   return (
-    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-5 md:p-6 shadow-xs flex flex-col gap-5">
-      <h4 className="font-serif font-bold text-sm text-[var(--jamun-royal)] border-b border-[var(--jamun-lilac)]/15 pb-2">
+    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-5">
+      <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-[var(--jamun-royal)] border-b border-[var(--jamun-lilac)]/10 pb-2.5">
         Shipment Journey
       </h4>
 

@@ -24,50 +24,50 @@ export default function OrderStatusCard({ order }: OrderStatusCardProps) {
   };
 
   return (
-    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-5 md:p-6 shadow-xs flex flex-col gap-4">
+    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-5">
       <div className="flex justify-between items-start gap-4">
         <div>
-          <h3 className="font-serif font-bold text-base text-[var(--jamun-royal)]">
+          <h3 className="font-sans font-bold text-sm tracking-wide text-[var(--jamun-royal)] uppercase">
             Order ID: #{order.id}
           </h3>
-          <p className="text-[11px] text-[var(--muted-slate-purple)] font-semibold mt-1">
+          <p className="text-[11px] text-[var(--muted-slate-purple)] font-medium mt-1">
             Placed on {order.date}
           </p>
         </div>
-        <span className={`badge-jamun font-bold text-xs px-3 py-1 rounded-full border ${
+        <span className={`font-sans font-bold text-[10px] sm:text-xs px-3.5 py-1 rounded-full border tracking-wide uppercase ${
           order.orderStatus === "CANCELLED"
-            ? "bg-red-50 text-red-700 border-red-200"
+            ? "bg-red-50 text-red-600 border-red-200"
             : "bg-[var(--soft-lilac-mist)] text-[var(--jamun-royal)] border-[var(--jamun-lilac)]/30"
         }`}>
           {getStatusLabel(order.orderStatus)}
         </span>
       </div>
 
-      <hr className="border-[var(--jamun-lilac)]/15" />
+      <hr className="border-[var(--jamun-lilac)]/10" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
         {/* Product Details */}
-        <div className="flex flex-col gap-1">
-          <span className="font-bold text-[var(--muted-slate-purple)] uppercase tracking-wider text-[10px]">
+        <div className="flex flex-col gap-1.5">
+          <span className="font-bold text-[var(--muted-slate-purple)] uppercase tracking-wider text-[9px]">
             Product Details
           </span>
-          <p className="font-semibold text-[var(--jamun-midnight)]">
-            {itemNames || "Jadui Jamun Antioxidant Bar"}
+          <p className="font-semibold text-[var(--jamun-midnight)] leading-relaxed">
+            {itemNames || "Jadui Jamun Soap"}
           </p>
-          <p className="text-[var(--muted-slate-purple)]">
+          <p className="text-[var(--muted-slate-purple)] font-medium">
             Qty: {totalQty} {totalQty === 1 ? "pack" : "packs"}
           </p>
         </div>
 
         {/* Pricing & Estimation */}
-        <div className="flex flex-col gap-1 sm:border-l sm:border-[var(--jamun-lilac)]/15 sm:pl-4">
-          <span className="font-bold text-[var(--muted-slate-purple)] uppercase tracking-wider text-[10px]">
+        <div className="flex flex-col gap-1.5 sm:border-l sm:border-[var(--jamun-lilac)]/15 sm:pl-5">
+          <span className="font-bold text-[var(--muted-slate-purple)] uppercase tracking-wider text-[9px]">
             Total Amount
           </span>
-          <p className="font-extrabold text-sm text-[var(--jamun-royal)] font-serif">
+          <p className="font-sans font-black text-lg text-[var(--jamun-royal)]">
             ₹{order.totalAmount}
           </p>
-          <span className="text-[10px] bg-green-50 text-green-700 px-2 py-0.5 rounded-md font-semibold self-start mt-1">
+          <span className="text-[9px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md font-bold tracking-wide uppercase self-start mt-0.5 border border-emerald-100">
             {order.paymentStatus === "PAID" ? "PAID SECURELY" : "COD CONFIRMED"}
           </span>
         </div>

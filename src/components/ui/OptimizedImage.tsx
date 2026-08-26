@@ -43,7 +43,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   priority = false,
   preset,
   sizes,
-  quality = 90,
+  quality = 75,
   aspectRatio,
   fallbackSrc = FALLBACK_IMAGE_DATA_URL,
   showSkeleton = true,

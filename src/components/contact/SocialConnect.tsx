@@ -10,8 +10,8 @@ const SocialConnect: React.FC = () => {
     {
       label: "Instagram",
       icon: "📸",
-      href: "https://instagram.com/jamunsoap",
-      subtext: "@jamunsoap",
+      href: "https://instagram.com/jamunsoap.in",
+      subtext: "@jamunsoap.in",
     },
     {
       label: "WhatsApp",

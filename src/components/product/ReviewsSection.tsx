@@ -86,7 +86,7 @@ export default function ReviewsSection() {
               <span className="px-4 py-2 rounded-full border border-[#E8E1D7] bg-[#FAF8F5] text-xs font-bold text-[var(--jamun-midnight)] tracking-wide shadow-2xs">
                 Google 4.9★
               </span>
-              <span className="px-4 py-2 rounded-full bg-[#E8F5E9] text-green-700 border border-green-200 text-xs font-bold tracking-wide shadow-2xs">
+              <span className="px-4 py-2 rounded-full bg-[#E8F5E9] text-green-800 border border-green-200 text-xs font-bold tracking-wide shadow-2xs">
                 100% Authentic
               </span>
             </div>

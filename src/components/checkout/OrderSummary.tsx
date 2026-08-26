@@ -6,7 +6,11 @@ import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { Button } from "@/components/ui/Button";
 import { IMAGE_ASSETS } from "@/lib/images";
 
-export default function OrderSummary() {
+interface OrderSummaryProps {
+  selectedMethod?: string;
+}
+
+export default function OrderSummary({ selectedMethod = "UPI" }: OrderSummaryProps) {
   const {
     cartItems,
     cartSummary,
@@ -17,6 +21,13 @@ export default function OrderSummary() {
   const [isOpen, setIsOpen] = useState(false);
 
   const totalQty = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+
+  // Dynamic shipping calculation based on payment method
+  const subtotal = cartSummary.subtotal;
+  const isOnlinePayment = selectedMethod && selectedMethod !== "COD";
+  const isEligibleForFreeShipping = subtotal >= 449;
+  const shippingFee = (isOnlinePayment || isEligibleForFreeShipping || cartItems.length === 0) ? 0 : 49;
+  const grandTotal = Math.max(0, subtotal + shippingFee);
 
   return (
     <div className="w-full border border-[var(--jamun-lilac)]/40 rounded-[16px] bg-white overflow-hidden shadow-jamun-card transition-all">
@@ -31,7 +42,7 @@ export default function OrderSummary() {
         </div>
         <div className="flex items-center gap-2">
           <span className="font-bold text-sm text-[var(--jamun-royal)]">
-            ₹{cartSummary.grandTotal}
+            ₹{grandTotal}
           </span>
           <span className="text-[var(--jamun-royal)] text-xs">
             {isOpen ? "▲ Hide" : "▼ Show"}
@@ -114,16 +125,16 @@ export default function OrderSummary() {
             <div className="flex justify-between">
               <span>Shipping Fee</span>
               <span className="font-semibold text-[var(--jamun-midnight)]">
-                {cartSummary.shippingFee === 0 ? (
+                {shippingFee === 0 ? (
                   <span className="text-[#39770A] font-bold">FREE</span>
                 ) : (
-                  `₹${cartSummary.shippingFee}`
+                  `₹${shippingFee}`
                 )}
               </span>
             </div>
             <div className="flex justify-between text-sm font-extrabold text-[var(--jamun-royal)] pt-2 border-t border-[var(--jamun-lilac)]/25 mt-1">
               <span>Grand Total</span>
-              <span>₹{cartSummary.grandTotal}</span>
+              <span>₹{grandTotal}</span>
             </div>
           </div>
         </div>

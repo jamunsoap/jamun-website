@@ -20,6 +20,13 @@ export const CheckoutPageContent: React.FC = () => {
   const { placeOrder, isSubmitting, errorMessage } = useOrder();
   const { selectedMethod, setSelectedMethod, processPayment, isProcessing } = usePayment();
 
+  // Dynamic shipping calculation based on payment method
+  const subtotal = cartSummary.subtotal;
+  const isOnlinePayment = selectedMethod !== "COD";
+  const isEligibleForFreeShipping = subtotal >= 449;
+  const shippingFee = (isOnlinePayment || isEligibleForFreeShipping || cartItems.length === 0) ? 0 : 49;
+  const grandTotal = Math.max(0, subtotal + shippingFee);
+
   const [step, setStep] = useState<"contact" | "address" | "payment">("contact");
   
   // Form states
@@ -254,7 +261,7 @@ export const CheckoutPageContent: React.FC = () => {
                     ) : selectedMethod === "COD" ? (
                       "PLACE ORDER NOW"
                     ) : (
-                      "PAY NOW — ₹" + cartSummary.grandTotal
+                      "PAY NOW — ₹" + grandTotal
                     )}
                   </button>
                 </div>
@@ -267,7 +274,7 @@ export const CheckoutPageContent: React.FC = () => {
           {/* Right Column: Order Summary Panel */}
           <div className="lg:col-span-5">
             <div className="bg-white border border-[var(--jamun-lilac)]/45 rounded-2xl p-5 sm:p-6 shadow-xs sticky top-24">
-              <OrderSummary />
+              <OrderSummary selectedMethod={selectedMethod} />
             </div>
           </div>
 

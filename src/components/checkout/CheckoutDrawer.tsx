@@ -17,12 +17,19 @@ import { ShippingAddress } from "@/types/order";
 
 export default function CheckoutDrawer() {
   const router = useRouter();
-  const { isCheckoutOpen, closeCheckout, cartSummary } = useCartContext();
+  const { isCheckoutOpen, closeCheckout, cartSummary, cartItems } = useCartContext();
   const { placeOrder, isSubmitting, errorMessage } = useOrder();
   const { selectedMethod, setSelectedMethod, processPayment, isProcessing } = usePayment();
 
+  // Dynamic shipping calculation based on payment method
+  const subtotal = cartSummary.subtotal;
+  const isOnlinePayment = selectedMethod !== "COD";
+  const isEligibleForFreeShipping = subtotal >= 449;
+  const shippingFee = (isOnlinePayment || isEligibleForFreeShipping || cartItems.length === 0) ? 0 : 49;
+  const grandTotal = Math.max(0, subtotal + shippingFee);
+
   const [step, setStep] = useState<"contact" | "address" | "payment">("contact");
-  
+
   // Form states
   const [contactData, setContactData] = useState({ fullName: "", phone: "", email: "" });
   const [addressData, setAddressData] = useState<{
@@ -93,7 +100,7 @@ export default function CheckoutDrawer() {
       // UPI / Card Payment simulation (triggers Razorpay popup)
       try {
         const paymentRes = await processPayment(createdOrder.id, createdOrder.totalAmount);
-        
+
         if (paymentRes.status === "SUCCESS") {
           closeCheckout();
           router.push(`/order-success?orderId=${createdOrder.id}`);
@@ -132,11 +139,11 @@ export default function CheckoutDrawer() {
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
         {/* Checkout Drawer (Width: 520px - 600px on desktop, full screen on mobile) */}
         <div className="w-screen max-w-[540px] bg-[#FCFAFD] shadow-2xl flex flex-col md:rounded-l-[24px] border-l border-[#D0B1D4]/40 animate-in slide-in-from-right duration-300">
-          
+
           {/* Header */}
-          <CheckoutHeader 
-            onBack={handleBack} 
-            showBack={step !== "contact"} 
+          <CheckoutHeader
+            onBack={handleBack}
+            showBack={step !== "contact"}
           />
 
           {/* Body Content */}
@@ -144,7 +151,7 @@ export default function CheckoutDrawer() {
             <CheckoutSteps currentStep={currentStepNumber} />
 
             {/* Collapsible Order Summary */}
-            <OrderSummary />
+            <OrderSummary selectedMethod={selectedMethod} />
 
             {/* Calming Premium Error Banner for High Traffic/Server Overload (False Phase) */}
             {(generalError || errorMessage) && (
@@ -192,24 +199,24 @@ export default function CheckoutDrawer() {
             {/* Current Active Step Form */}
             <div className="bg-white border border-[var(--jamun-lilac)]/45 rounded-2xl p-5 shadow-xs">
               {step === "contact" && (
-                <ContactForm 
-                  initialData={contactData} 
-                  onSubmit={handleContactSubmit} 
+                <ContactForm
+                  initialData={contactData}
+                  onSubmit={handleContactSubmit}
                 />
               )}
 
               {step === "address" && (
-                <AddressForm 
-                  initialData={addressData} 
-                  onSubmit={handleAddressSubmit} 
+                <AddressForm
+                  initialData={addressData}
+                  onSubmit={handleAddressSubmit}
                 />
               )}
 
               {step === "payment" && (
                 <div className="flex flex-col gap-6">
-                  <PaymentMethods 
-                    selectedMethod={selectedMethod} 
-                    onChange={setSelectedMethod} 
+                  <PaymentMethods
+                    selectedMethod={selectedMethod}
+                    onChange={setSelectedMethod}
                   />
 
                   {/* Pay button */}
@@ -221,9 +228,9 @@ export default function CheckoutDrawer() {
                     {isSubmitting || isProcessing ? (
                       <span className="animate-pulse">PROCESSING ORDER...</span>
                     ) : selectedMethod === "COD" ? (
-                      "PLACE ORDER"
+                      "PLACE ORDER NOW"
                     ) : (
-                      "PAY NOW"
+                      "PAY NOW — ₹" + grandTotal
                     )}
                   </button>
                 </div>

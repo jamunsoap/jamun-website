@@ -17,11 +17,10 @@ export default function OrderSuccessPage() {
   
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
-  const [showWebNotification, setShowWebNotification] = useState(false);
 
   useEffect(() => {
     if (order) {
-      // 1. Request permission for native browser notifications and send if granted
+      // Request permission for native browser notifications and send if granted
       if (typeof window !== "undefined" && "Notification" in window) {
         Notification.requestPermission().then((permission) => {
           if (permission === "granted") {
@@ -38,13 +37,6 @@ export default function OrderSuccessPage() {
           }
         });
       }
-
-      // 2. Trigger floating custom in-website notification after 1.2 seconds
-      const timer = setTimeout(() => {
-        setShowWebNotification(true);
-      }, 1200);
-
-      return () => clearTimeout(timer);
     }
   }, [order, router]);
 
@@ -98,31 +90,32 @@ export default function OrderSuccessPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--silk-cream-canvas)] py-10 md:py-16 px-4">
+    <div className="min-h-screen bg-[var(--silk-cream-canvas)] pt-4 pb-10 md:pt-6 md:pb-16 px-4">
       <div className="max-w-3xl mx-auto flex flex-col gap-8">
         
         {/* Success Hero */}
         <SuccessHero orderId={order.id} />
 
         {/* 2-Column Split Details on Desktop, Stack on Mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          {/* Left Column: Delivery details & Trust badges */}
-          <div className="flex flex-col gap-6 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Left Column: Delivery details */}
+          <div className="flex flex-col w-full h-full">
             <DeliveryInfo address={order.shippingAddress} />
-            <TrustBadges />
           </div>
 
           {/* Right Column: Order summary details */}
-          <div className="flex flex-col gap-4 w-full">
-            <OrderSummaryCard
-              items={order.items}
-              subtotal={order.subtotal}
-              discount={order.discount}
-              shippingFee={order.shippingFee}
-              totalAmount={order.totalAmount}
-            />
+          <div className="flex flex-col gap-4 w-full h-full justify-between">
+            <div className="flex-1 flex flex-col">
+              <OrderSummaryCard
+                items={order.items}
+                subtotal={order.subtotal}
+                discount={order.discount}
+                shippingFee={order.shippingFee}
+                totalAmount={order.totalAmount}
+              />
+            </div>
             {/* Invoice Action Link */}
-            <div className="text-center md:text-right px-2">
+            <div className="text-center md:text-right px-2 mt-1 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -292,6 +285,13 @@ export default function OrderSuccessPage() {
           </div>
         </div>
 
+        {/* Center-aligned Trust Badges below the grid */}
+        <div className="w-full flex justify-center py-4">
+          <div className="w-full max-w-[500px] sm:max-w-2xl">
+            <TrustBadges />
+          </div>
+        </div>
+
         {/* Action Triggers Buttons */}
         <OrderActions 
           orderId={order.id} 
@@ -299,46 +299,13 @@ export default function OrderSuccessPage() {
         />
         
         {/* Premium Brand Touch */}
-        <div className="text-center mt-6 ">
-          <p className="font-serif italic text-xs text-[var(--muted-slate-purple)] font-medium">
+        <div className="text-center mt-8">
+          <p className="font-serif italic text-sm sm:text-base text-[var(--muted-slate-purple)] font-medium">
             &ldquo;Thank you for being a part of the Jadui Jamun family.&rdquo;
           </p>
         </div>
 
-        {/* Floating Custom Website Notification Toast */}
-        {showWebNotification && order && (
-          <div className="fixed top-4 right-4 z-50 max-w-sm w-[90%] sm:w-full bg-white border border-[var(--jamun-lilac)]/80 rounded-2xl shadow-xl p-4 animate-in slide-in-from-top-4 duration-300 flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-[var(--soft-lilac-mist)] flex items-center justify-center text-xl shrink-0">
-              🍇
-            </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-xs font-bold text-[var(--jamun-royal)] font-serif">Order Confirmed!</h4>
-              <p className="text-[11px] text-[var(--muted-slate-purple)] mt-0.5 leading-normal">
-                Your order #{order.id} has been placed. You can now track your shipment live.
-              </p>
-              <div className="flex gap-2 mt-3">
-                <button
-                  onClick={() => router.push(`/track-order?query=${order.id}`)}
-                  className="h-8 px-3.5 bg-[var(--jamun-royal)] hover:bg-[var(--deep-plum)] text-white text-[10px] font-bold rounded-lg cursor-pointer border-none flex items-center justify-center"
-                >
-                  Track Now 📦
-                </button>
-                <button
-                  onClick={() => setShowWebNotification(false)}
-                  className="h-8 px-3 border border-[var(--jamun-lilac)]/50 hover:bg-[var(--soft-lilac-mist)]/30 text-[var(--muted-slate-purple)] text-[10px] font-semibold rounded-lg cursor-pointer bg-transparent"
-                >
-                  Dismiss
-                </button>
-              </div>
-            </div>
-            <button
-              onClick={() => setShowWebNotification(false)}
-              className="text-gray-400 hover:text-gray-600 cursor-pointer bg-transparent border-none text-xs"
-            >
-              ✕
-            </button>
-          </div>
-        )}
+
       </div>
     </div>
   );

@@ -10,16 +10,16 @@ export default function TrustBadges() {
   ];
 
   return (
-    <div className="w-full grid grid-cols-3 gap-3 pt-2 text-center ">
+    <div className="w-full grid grid-cols-3 gap-4 pt-4 text-center">
       {badges.map((badge, idx) => (
-        <div key={idx} className="flex flex-col items-center gap-1.5 p-3 bg-white border border-[var(--jamun-lilac)]/30 rounded-xl shadow-2xs">
-          <div className="w-9 h-9 rounded-full bg-[var(--soft-lilac-mist)]/45 flex items-center justify-center text-base text-[var(--jamun-royal)] font-bold">
+        <div key={idx} className="flex flex-col items-center gap-2.5 p-4 sm:p-5 bg-white border border-[var(--jamun-lilac)]/45 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[var(--soft-lilac-mist)]/50 border border-[var(--jamun-lilac)]/20 flex items-center justify-center text-lg sm:text-xl text-[var(--jamun-royal)] font-bold">
             {badge.icon}
           </div>
-          <span className="text-[10px] sm:text-xs font-bold text-[var(--jamun-midnight)]">
+          <span className="text-xs sm:text-sm font-bold text-[var(--jamun-royal)] uppercase tracking-wide">
             {badge.title}
           </span>
-          <span className="text-[9px] text-[var(--muted-slate-purple)] font-medium leading-tight">
+          <span className="text-[10px] sm:text-xs text-[var(--muted-slate-purple)] font-medium leading-relaxed">
             {badge.desc}
           </span>
         </div>

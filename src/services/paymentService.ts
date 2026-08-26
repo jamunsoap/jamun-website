@@ -55,9 +55,10 @@ export const paymentService = {
       });
 
       const razorpayData = createRes.data;
-      const razorpayKey = razorpayData?.key || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-
-      // 2. If Razorpay SDK is available and key is valid, open popup
+      if (!createRes.success || !razorpayData?.razorpay_order_id) {
+        throw new Error(createRes.message || "Failed to create order on backend");
+      }
+      const razorpayKey = razorpayData.key || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
       if (razorpayKey && typeof window !== "undefined" && razorpayKey !== "rzp_test_mockKey123") {
         const isLoaded = await loadRazorpayScript();
 
@@ -139,6 +140,22 @@ export const paymentService = {
             };
 
             const rzp = new window.Razorpay(options);
+            rzp.on('payment.failed', async function (response: any) {
+              await fetchApi("/payments/razorpay/fail", {
+                method: "POST",
+                body: JSON.stringify({
+                  order_id: orderId,
+                  error_message: response.error?.description || "Payment failed",
+                }),
+              });
+              resolve({
+                transactionId: response.error?.metadata?.payment_id || `FAILED-${Date.now()}`,
+                amount,
+                currency: "INR",
+                paymentMethod: method,
+                status: "FAILED",
+              });
+            });
             rzp.open();
           });
         }

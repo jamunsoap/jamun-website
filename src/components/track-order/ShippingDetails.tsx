@@ -16,8 +16,8 @@ export default function ShippingDetails({
   address,
 }: ShippingDetailsProps) {
   return (
-    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-5 md:p-6 shadow-xs flex flex-col gap-4">
-      <h4 className="font-serif font-bold text-sm text-[var(--jamun-royal)] border-b border-[var(--jamun-lilac)]/15 pb-2">
+    <div className="w-full border border-[var(--jamun-lilac)]/45 rounded-2xl bg-white p-6 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col gap-4">
+      <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-[var(--jamun-royal)] border-b border-[var(--jamun-lilac)]/10 pb-2.5">
         Shipping & Delivery Info
       </h4>
 

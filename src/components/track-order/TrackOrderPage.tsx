@@ -13,7 +13,7 @@ import SupportCard from "./SupportCard";
 export default function TrackOrderPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const queryOrderId = searchParams.get("orderId");
+  const queryOrderId = searchParams.get("orderId") || searchParams.get("query");
   const queryPhone = searchParams.get("phone");
 
   const [order, setOrder] = useState<Order | null>(null);

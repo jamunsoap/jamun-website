@@ -11,7 +11,7 @@ export default function SupportCard() {
       </div>
       
       <div className="flex flex-col gap-1">
-        <h4 className="font-serif font-bold text-base text-[var(--jamun-royal)]">
+        <h4 className="font-sans font-bold text-sm text-[var(--jamun-royal)] uppercase tracking-wide">
           Need Help with Your Shipment?
         </h4>
         <p className="text-xs text-[var(--muted-slate-purple)] max-w-sm font-medium leading-relaxed">
