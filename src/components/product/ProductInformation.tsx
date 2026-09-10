@@ -51,7 +51,7 @@ export default function ProductInformation() {
           className="text-[var(--jamun-royal)] font-serif font-semibold leading-[1.12] tracking-[-0.02em] mb-2"
           style={{ fontSize: "42px" }}
         >
-          Jadui Jamun Antioxidant Bar
+          {product.title || "Jadui Jamun Antioxidant Bar"}
         </h1>
 
         {/* Rating & Social Proof Tag */}
@@ -89,7 +89,7 @@ export default function ProductInformation() {
 
       {/* Simplified Easy-to-Understand Description */}
       <p className="text-xs sm:text-sm text-[var(--muted-slate-purple)] leading-relaxed font-sans font-medium">
-        A natural bath soap made with real Jamun, Sandalwood, Goat Milk, and Rice. It helps remove sun tan, clears pimples and dark spots, gently exfoliates dead skin, and keeps your skin soft and glowing. Safe and gentle for everyday use.
+        {product.description || "A natural bath soap made with real Jamun, Sandalwood, Goat Milk, and Rice. It helps remove sun tan, clears pimples and dark spots, gently exfoliates dead skin, and keeps your skin soft and glowing. Safe and gentle for everyday use."}
       </p>
 
       {/* ── Pack Size Selector ── */}

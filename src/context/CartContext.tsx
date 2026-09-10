@@ -67,14 +67,20 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const discountPercentage = originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
             
             if (id === 1) {
-              updatedProduct.packOptions[0].price = price;
-              updatedProduct.packOptions[0].originalPrice = originalPrice;
-              updatedProduct.packOptions[0].discountPercentage = discountPercentage;
-            } else if (id === 2) {
+              if (updatedProduct.packOptions[0]) {
+                updatedProduct.packOptions[0].price = price;
+                updatedProduct.packOptions[0].originalPrice = originalPrice;
+                updatedProduct.packOptions[0].discountPercentage = discountPercentage;
+              }
+              // Safely reflect backend title/description if customized by admin
+              if (backendProduct.name) updatedProduct.title = backendProduct.name;
+              if (backendProduct.short_description) updatedProduct.tagline = backendProduct.short_description;
+              if (backendProduct.description) updatedProduct.description = backendProduct.description;
+            } else if (id === 2 && updatedProduct.packOptions[1]) {
               updatedProduct.packOptions[1].price = price;
               updatedProduct.packOptions[1].originalPrice = originalPrice;
               updatedProduct.packOptions[1].discountPercentage = discountPercentage;
-            } else if (id === 3) {
+            } else if (id === 3 && updatedProduct.packOptions[2]) {
               updatedProduct.packOptions[2].price = price;
               updatedProduct.packOptions[2].originalPrice = originalPrice;
               updatedProduct.packOptions[2].discountPercentage = discountPercentage;
